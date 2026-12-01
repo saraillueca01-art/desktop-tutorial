@@ -986,39 +986,78 @@ def email_bons_recordatorio():
 """
 
 
-# ---------- Clase Essential gratis (Espai Pilates Reformer, paleta crema) ----------
-WA_ESSENTIAL = wa('Hola, vengo del mail y quiero mi clase gratis 😊')
+# ---------- Clase Essential gratis (paleta crema, ES y EN) ----------
+WA_CHAKRA = 'https://wa.me/34633388152?text='
+ESSENTIAL_TXT = {
+    'es': dict(
+        lang='es', wa='Hola, vengo del mail y quiero mi clase gratis 😊',
+        title='Tu clase Essential gratis en Espai Pilates Reformer',
+        pre='Te regalamos una clase Essential de Pilates Reformer. Escríbenos por WhatsApp y reserva tu plaza.',
+        archive='¿No ves bien este email?', archive_link='Ábrelo en el navegador',
+        kicker='Un regalo para ti', h1='Tu clase <em style="color:{VT};">Essential</em>', free='GRATIS',
+        intro='Ven a probar nuestra clase <strong style="color:{T};">Essential</strong> sin pagar nada. Descubre cómo te sientes después de una sesión en el Reformer.',
+        cta='Quiero mi clase gratis', ben_title='Lo que te llevas',
+        ben=[('💪', 'Más fuerza<br>y tono'), ('🧘', 'Mejor postura<br>y flexibilidad'), ('🌿', 'Energía y<br>bienestar')],
+        steps_title='Reservar es muy fácil',
+        steps=[('Pulsa «Quiero mi clase gratis»', 'Te llevamos directamente a nuestro WhatsApp.'),
+               ('Envíanos el mensaje', '"Vengo del mail y quiero mi clase gratis".'),
+               ('Elige tu día y hora', 'Te reservamos tu clase Essential y ¡a disfrutar!')],
+        closing='Esta clase corre de nuestra cuenta.<br>Solo tienes que escribirnos.',
+        where='📍 Espai Pilates Reformer · C/ Calpe 5, Benissa · junto a Espai Vital',
+        legal='Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.',
+        update='Actualizar mis datos', unsub='Darme de baja', addr='C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)'),
+    'en': dict(
+        lang='en', wa="Hi, I'm coming from the email and I'd like my free class 😊",
+        title='Your free Essential class at Espai Pilates Reformer',
+        pre="We're giving you a free Essential Pilates Reformer class. Message us on WhatsApp to book your spot.",
+        archive="Can't see this email properly?", archive_link='Open it in your browser',
+        kicker='A gift for you', h1='Your <em style="color:{VT};">Essential</em> class', free='FREE',
+        intro='Come and try our <strong style="color:{T};">Essential</strong> class at no cost. Discover how you feel after a session on the Reformer.',
+        cta='I want my free class', ben_title='What you get',
+        ben=[('💪', 'More strength<br>and tone'), ('🧘', 'Better posture<br>and flexibility'), ('🌿', 'Energy and<br>wellbeing')],
+        steps_title='Booking is easy',
+        steps=[('Tap "I want my free class"', 'It takes you straight to our WhatsApp.'),
+               ('Send us the message', '"I\'m coming from the email and I\'d like my free class".'),
+               ('Choose your day and time', "We'll book your Essential class. Enjoy!")],
+        closing="This class is on us.<br>All you need to do is message us.",
+        where='📍 Espai Pilates Reformer · C/ Calpe 5, Benissa · next to Espai Vital',
+        legal="You're receiving this email because you're a client or agreed to receive news from our centre.",
+        update='Update my details', unsub='Unsubscribe', addr='C/ Benidoleig 31, ground floor · 03720 Benissa (Alicante), Spain'),
+}
 
 
-def email_clase_essential():
-    """Invita a una clase Essential gratis de Pilates Reformer; reserva por WhatsApp."""
+def email_clase_essential(lang='es'):
+    """Invita a una clase Essential gratis de Pilates Reformer; reserva por WhatsApp (633 38 81 52)."""
     BG = '#efe6d6'; CR = '#f8f2e7'; CR2 = '#efe4d0'; LN = '#e3d5bd'
-    T = '#3b3631'; S = '#7a7066'; V = '#7db7a3'; VT = '#4f8a76'; G = '#b8955a'
+    T = '#3b3631'; S = '#7a7066'; V = '#7db7a3'; VT = '#4f8a76'
     serif = "Georgia,'Times New Roman',serif"
     sans = "'Helvetica Neue',Helvetica,Arial,sans-serif"
-    def btn(texto, url, fondo=V, color='#ffffff'):
-        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{url}" style="display:inline-block;padding:17px 36px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
-    def paso(n, titulo, texto):
-        return (f'<tr><td width="46" valign="top" style="padding:14px 0;">'
-                f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-                f'<td width="32" height="32" align="center" bgcolor="{V}" style="background:{V};border-radius:16px;font-family:{sans};font-size:14px;font-weight:bold;color:#ffffff;">{n}</td></tr></table></td>'
-                f'<td valign="top" style="padding:14px 0;border-bottom:1px solid {LN};font-family:{sans};">'
-                f'<strong style="font-size:15px;color:{T};">{titulo}</strong><br>'
-                f'<span style="font-size:14px;line-height:1.6;color:{S};">{texto}</span></td></tr>')
-    pasos = (paso('1', 'Pulsa «Quiero mi clase gratis»', 'Te llevamos directamente a nuestro WhatsApp.')
-             + paso('2', 'Envíanos el mensaje', '"Vengo del mail y quiero mi clase gratis".')
-             + paso('3', 'Elige tu día y hora', 'Te reservamos tu clase Essential y ¡a disfrutar!'))
-    def beneficio(icono, texto):
-        return (f'<td class="col" width="33%" align="center" valign="top" style="padding:0 8px;font-family:{sans};">'
-                f'<p style="margin:0;font-size:26px;">{icono}</p>'
-                f'<p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:{T};">{texto}</p></td>')
+    x = ESSENTIAL_TXT[lang]
+    url = WA_CHAKRA + quote(x['wa'])
+    h1 = x['h1'].replace('{VT}', VT)
+    intro = x['intro'].replace('{T}', T)
+    def btn(texto, href, fondo=V, color='#ffffff'):
+        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{href}" style="display:inline-block;padding:17px 36px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
+    pasos = ''.join(
+        f'<tr><td width="46" valign="top" style="padding:14px 0;">'
+        f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+        f'<td width="32" height="32" align="center" bgcolor="{V}" style="background:{V};border-radius:16px;font-family:{sans};font-size:14px;font-weight:bold;color:#ffffff;">{n}</td></tr></table></td>'
+        f'<td valign="top" style="padding:14px 0;border-bottom:1px solid {LN};font-family:{sans};">'
+        f'<strong style="font-size:15px;color:{T};">{t}</strong><br>'
+        f'<span style="font-size:14px;line-height:1.6;color:{S};">{d}</span></td></tr>'
+        for n, (t, d) in enumerate(x['steps'], 1))
+    beneficios = ''.join(
+        f'<td class="col" width="33%" align="center" valign="top" style="padding:0 8px;font-family:{sans};">'
+        f'<p style="margin:0;font-size:26px;">{i}</p>'
+        f'<p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:{T};">{t}</p></td>'
+        for i, t in x['ben'])
     return f"""<!doctype html>
-<html lang="es">
+<html lang="{x['lang']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="x-apple-disable-message-reformatting">
-  <title>Tu clase Essential gratis en Espai Pilates Reformer</title>
+  <title>{x['title']}</title>
   <style>
     body {{ margin: 0; padding: 0; background: {BG}; }}
     @media (max-width: 620px) {{
@@ -1031,12 +1070,12 @@ def email_clase_essential():
   </style>
 </head>
 <body style="margin:0;padding:0;background:{BG};">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Te regalamos una clase Essential de Pilates Reformer. Escríbenos por WhatsApp y reserva tu plaza.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{x['pre']}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
     <tr><td align="center" style="padding:24px 12px;">
       <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
 
-        <tr><td align="center" style="padding:0 0 10px;background:{BG};font-family:{sans};font-size:11px;color:{S};">¿No ves bien este email? <a href="*|ARCHIVE|*" style="color:{S};">Ábrelo en el navegador</a></td></tr>
+        <tr><td align="center" style="padding:0 0 10px;background:{BG};font-family:{sans};font-size:11px;color:{S};">{x['archive']} <a href="*|ARCHIVE|*" style="color:{S};">{x['archive_link']}</a></td></tr>
 
         <tr><td align="center" style="padding:34px 12px 30px;background:#ffffff;">
           <img src="{BASE}/campanas-octubre/media/logo-espai-pilates.png" width="220" height="94" alt="Espai Pilates Reformer" style="display:block;border:0;width:220px;height:94px;margin:0 auto;">
@@ -1044,48 +1083,44 @@ def email_clase_essential():
 
         <!-- Hero -->
         <tr><td class="px" align="center" bgcolor="{CR2}" style="background:{CR2};padding:52px 44px 50px;">
-          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:6px;text-transform:uppercase;color:{VT};">Un regalo para ti</p>
-          <p class="big" style="margin:18px 0 0;font-family:{serif};font-size:46px;line-height:1.15;color:{T};">Tu clase <em style="color:{VT};">Essential</em></p>
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:6px;text-transform:uppercase;color:{VT};">{x['kicker']}</p>
+          <p class="big" style="margin:18px 0 0;font-family:{serif};font-size:46px;line-height:1.15;color:{T};">{h1}</p>
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:24px auto 0;"><tr><td align="center" bgcolor="{CR}" style="background:{CR};border:1px solid {V};padding:18px 46px 20px;">
-            <p class="huge" style="margin:0;font-family:{serif};font-size:72px;line-height:1;color:{VT};">GRATIS</p>
+            <p class="huge" style="margin:0;font-family:{serif};font-size:72px;line-height:1;color:{VT};">{x['free']}</p>
             <p style="margin:8px 0 0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{T};">Pilates Reformer</p>
           </td></tr></table>
-          <p style="margin:24px 0 0;font-family:{sans};font-size:17px;line-height:1.7;color:{S};">Ven a probar nuestra clase <strong style="color:{T};">Essential</strong> sin pagar nada. Descubre cómo te sientes después de una sesión en el Reformer.</p>
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:30px auto 0;"><tr><td>{btn('Quiero mi clase gratis', WA_ESSENTIAL)}</td></tr></table>
+          <p style="margin:24px 0 0;font-family:{sans};font-size:17px;line-height:1.7;color:{S};">{intro}</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:30px auto 0;"><tr><td>{btn(x['cta'], url)}</td></tr></table>
         </td></tr>
 
         <!-- Beneficios -->
         <tr><td class="px" style="padding:44px 36px 8px;background:{CR};">
-          <p style="margin:0 0 22px;text-align:center;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{VT};">Lo que te llevas</p>
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-            {beneficio('💪', 'Más fuerza<br>y tono')}
-            {beneficio('🧘', 'Mejor postura<br>y flexibilidad')}
-            {beneficio('🌿', 'Energía y<br>bienestar')}
-          </tr></table>
+          <p style="margin:0 0 22px;text-align:center;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{VT};">{x['ben_title']}</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{beneficios}</tr></table>
         </td></tr>
 
         <!-- Cómo reservar -->
         <tr><td class="px" style="padding:30px 56px 10px;background:{CR};">
-          <p style="margin:0 0 4px;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:4px;text-transform:uppercase;color:{VT};">Reservar es muy fácil</p>
+          <p style="margin:0 0 4px;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:4px;text-transform:uppercase;color:{VT};">{x['steps_title']}</p>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{pasos}</table>
         </td></tr>
 
         <tr><td class="px" align="center" style="padding:40px 48px 48px;background:{CR};">
-          <p style="margin:0 0 24px;font-family:{serif};font-style:italic;font-size:21px;line-height:1.5;color:{T};">Esta clase corre de nuestra cuenta.<br>Solo tienes que escribirnos.</p>
-          {btn('Quiero mi clase gratis', WA_ESSENTIAL)}
-          <p style="margin:14px 0 0;font-family:{sans};font-size:14px;color:{S};">WhatsApp <a href="{WA_ESSENTIAL}" style="color:{T};font-weight:bold;text-decoration:none;">648 79 59 83</a></p>
+          <p style="margin:0 0 24px;font-family:{serif};font-style:italic;font-size:21px;line-height:1.5;color:{T};">{x['closing']}</p>
+          {btn(x['cta'], url)}
+          <p style="margin:14px 0 0;font-family:{sans};font-size:14px;color:{S};">WhatsApp <a href="{url}" style="color:{T};font-weight:bold;text-decoration:none;">633 38 81 52</a></p>
         </td></tr>
 
         <tr><td align="center" bgcolor="{CR2}" style="background:{CR2};padding:24px 24px;">
-          <p style="margin:0;font-family:{sans};font-size:13px;line-height:1.7;color:{T};">📍 Espai Pilates Reformer · C/ Calpe 5, Benissa · junto a Espai Vital</p>
+          <p style="margin:0;font-family:{sans};font-size:13px;line-height:1.7;color:{T};">{x['where']}</p>
         </td></tr>
 
         <tr><td align="center" style="padding:28px 24px 32px;font-family:{sans};font-size:12px;line-height:1.7;color:{S};background:{CR};">
           <strong style="color:{T};">Espai Pilates Reformer · by Espai Vital</strong><br>
-          Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>
-          <a href="{WA_ESSENTIAL}" style="color:{S};">WhatsApp 648 79 59 83</a> · <a href="mailto:info@espaivitalbenissa.com" style="color:{S};">info@espaivitalbenissa.com</a><br><br>
-          Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.<br>
-          <a href="*|UPDATE_PROFILE|*" style="color:{S};">Actualizar mis datos</a> · <a href="*|UNSUB|*" style="color:{S};">Darme de baja</a>
+          Clínica Espai Vital SLP · {x['addr']}<br>
+          <a href="{url}" style="color:{S};">WhatsApp 633 38 81 52</a> · <a href="mailto:info@espaivitalbenissa.com" style="color:{S};">info@espaivitalbenissa.com</a><br><br>
+          {x['legal']}<br>
+          <a href="*|UPDATE_PROFILE|*" style="color:{S};">{x['update']}</a> · <a href="*|UNSUB|*" style="color:{S};">{x['unsub']}</a>
         </td></tr>
       </table>
     </td></tr>
@@ -1096,7 +1131,8 @@ def email_clase_essential():
 
 
 EMAILS = {
-    'email-clase-essential': email_clase_essential(),
+    'email-clase-essential': email_clase_essential('es'),
+    'email-clase-essential-en': email_clase_essential('en'),
     'email-bons-recordatorio': email_bons_recordatorio(),
     'email-bons-consum': email_bons_consum(),
     'email-bienvenida-adri': email_bienvenida_adri(),
