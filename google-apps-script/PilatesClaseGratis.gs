@@ -7,6 +7,7 @@
  * Instrucciones de instalación en pilates-clase-gratis/CONECTAR.md
  */
 
+// Hoja "Leads Clase Gratis Pilates" del Drive de saraillueca01@gmail.com
 const NOMBRE_HOJA = 'Leads';
 
 // [nombre del campo en el formulario, título de la columna]
