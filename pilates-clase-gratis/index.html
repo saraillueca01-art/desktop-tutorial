@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase gratis de Pilates Reformer · Espai Pilates Reformer</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Prueba gratis una clase de Pilates Reformer en Espai Pilates Reformer, Benissa. Déjanos tus datos y te escribimos para elegir día y hora.">
+  <meta property="og:title" content="Tu clase de Pilates Reformer, gratis">
+  <meta property="og:description" content="Espai Pilates Reformer · Benissa. Reserva tu clase de prueba gratis.">
+  <link rel="icon" href="media/logo-espai-pilates.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f8f2e7;
+      --cream-2: #efe4d0;
+      --bg: #fbf8f2;
+      --white: #ffffff;
+      --ink: #3b3631;
+      --soft: #7a7066;
+      --line: #e3d5bd;
+      --sage: #7db7a3;
+      --sage-dark: #4f8a76;
+      --sage-tint: #eaf4f0;
+      --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+      --serif: "Cormorant Garamond", Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-weight: 300; font-size: 17px; background: var(--bg); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    strong { font-weight: 500; }
+    .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+    .label { font-size: .7rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--sage-dark); }
+    h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.05; letter-spacing: -.01em; }
+    h1 em, h2 em { color: var(--sage-dark); }
+    h2 { font-size: clamp(2.2rem, 4.6vw, 3.1rem); margin: 12px 0 22px; }
+    section { padding: clamp(64px, 9vw, 108px) 0; }
+
+    .btn {
+      display: inline-block; font: 500 .8rem var(--sans); letter-spacing: .22em; text-transform: uppercase;
+      color: var(--white); background: var(--sage); border: 0; border-radius: 999px;
+      padding: 18px 34px; cursor: pointer; text-decoration: none; text-align: center;
+      transition: background .25s;
+    }
+    .btn:hover { background: var(--sage-dark); }
+    .btn[disabled] { opacity: .55; cursor: wait; }
+    .btn.dark { background: var(--ink); }
+    .btn.dark:hover { background: #24211e; }
+
+    .topbar { background: var(--sage-dark); color: var(--white); text-align: center; font-size: .72rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; padding: 11px 16px; }
+
+    .nav { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .nav img { display: block; height: 64px; width: auto; }
+    .nav a.link { font-size: .7rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--sage); padding-bottom: 2px; }
+
+    /* Portada */
+    .hero { background: var(--cream); padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 8vw, 96px); }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; column-gap: clamp(40px, 7vw, 96px); align-items: center; }
+    .hero h1 { font-size: clamp(3rem, 6.6vw, 5.2rem); margin: 14px 0 20px; }
+    .hero .lead { max-width: 480px; color: var(--soft); font-size: 1.1rem; }
+    .free-tag { display: inline-flex; align-items: baseline; gap: 14px; margin-top: 30px; padding: 16px 26px; background: var(--white); border: 1px solid var(--sage); border-radius: 14px; }
+    .free-tag b { font-family: var(--serif); font-size: 3rem; font-weight: 500; line-height: 1; color: var(--sage-dark); }
+    .free-tag span { font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+    .checks { list-style: none; margin-top: 28px; display: grid; gap: 10px; }
+    .checks li { display: flex; gap: 12px; align-items: center; color: var(--ink); }
+    .checks li::before { content: "✓"; flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--sage-tint); color: var(--sage-dark); font-size: .8rem; font-weight: 600; display: grid; place-items: center; }
+
+    /* Formulario */
+    .form-box { background: var(--white); padding: clamp(28px, 4vw, 42px); border-radius: 18px; box-shadow: 0 30px 60px -36px rgba(59, 54, 49, .45); border-top: 4px solid var(--sage); }
+    .form-box h2 { font-size: 2.1rem; margin: 10px 0 6px; }
+    .form-box > p { color: var(--soft); font-size: .95rem; margin-bottom: 22px; }
+    form { display: grid; gap: 20px; }
+    .field { display: grid; gap: 4px; }
+    .field span { font-size: .66rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); }
+    .field input, .field select { font: 300 1.02rem var(--sans); color: var(--ink); width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 8px 0 10px; border-radius: 0; transition: border-color .25s; }
+    .field select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7066' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center; }
+    .field input::placeholder { color: #b9b0a2; }
+    .field input:focus, .field select:focus { outline: none; border-bottom-color: var(--sage); }
+    .check { display: flex; gap: 12px; align-items: flex-start; font-size: .85rem; color: var(--soft); line-height: 1.5; cursor: pointer; }
+    .check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--sage); flex-shrink: 0; }
+    .check a, .legal a, footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    form .btn { width: 100%; margin-top: 4px; }
+    .legal { font-size: .7rem; color: #9a9187; line-height: 1.55; }
+    .form-msg { border-radius: 10px; background: var(--sage-tint); color: var(--sage-dark); padding: 16px; font-size: .95rem; text-align: center; }
+    .form-msg.is-error { background: #fbf1ef; color: #8c3b30; }
+
+    /* Qué es */
+    .what .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
+    .what p.intro { color: var(--soft); max-width: 480px; }
+    .benefits { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .benefits li { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; }
+    .benefits b { display: block; font-family: var(--serif); font-size: 1.45rem; font-weight: 500; line-height: 1.2; margin: 8px 0 4px; }
+    .benefits span { color: var(--soft); font-size: .92rem; }
+    .benefits i { font-style: normal; font-size: 1.5rem; }
+
+    /* Pasos */
+    .steps-sec { background: var(--cream); }
+    .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 10px; }
+    .steps li { counter-increment: step; background: var(--white); border-radius: 14px; padding: 26px 24px; }
+    .steps li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sage); color: var(--white); font-weight: 600; font-size: .9rem; margin-bottom: 14px; }
+    .steps b { display: block; font-size: 1.1rem; font-weight: 500; margin-bottom: 4px; }
+    .steps span { color: var(--soft); font-size: .95rem; }
+
+    /* Llamada final */
+    .cta { background: var(--ink); color: var(--white); text-align: center; }
+    .cta .label { color: #bfe0d4; }
+    .cta h2 { color: var(--white); font-size: clamp(2.6rem, 6vw, 4rem); }
+    .cta h2 em { color: #bfe0d4; }
+    .cta p { color: #d8d2c6; margin-bottom: 30px; }
+
+    /* Preguntas */
+    .faq .wrap { max-width: 760px; }
+    details { border-top: 1px solid var(--line); padding: 20px 0; }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; font-size: 1.12rem; font-weight: 400; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--sage-dark); }
+    details[open] summary::after { content: "–"; }
+    details p { margin-top: 10px; color: var(--soft); }
+
+    footer { background: var(--white); border-top: 1px solid var(--line); padding: 48px 0 120px; text-align: center; font-size: .82rem; color: var(--soft); line-height: 1.9; }
+    footer a { text-decoration: none; }
+    .foot-name { font-size: 1rem; color: var(--ink); margin-bottom: 6px; }
+    .foot-legal { margin-top: 14px; font-size: .74rem; }
+    .foot-legal a { text-decoration: underline; }
+
+    dialog.policy { width: min(720px, calc(100% - 32px)); max-height: calc(100% - 48px); margin: auto; border: 1px solid var(--line); border-radius: 14px; padding: 44px; background: var(--white); color: var(--ink); }
+    dialog.policy::backdrop { background: rgba(59, 54, 49, .5); }
+    dialog.policy h2 { font-size: 2rem; margin: 0 40px 6px 0; }
+    dialog.policy h3 { font-size: 1.05rem; font-weight: 500; margin: 1.6rem 0 .4rem; }
+    dialog.policy p, dialog.policy li { font-size: .92rem; color: var(--soft); }
+    dialog.policy ul { padding-left: 1.2rem; display: grid; gap: 6px; margin-top: .4rem; }
+    dialog.policy ul + p { margin-top: .7rem; }
+    dialog.policy .date { font-size: .8rem; color: var(--sage-dark); margin-bottom: 10px; }
+    .policy-close { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border: 1px solid var(--line); background: var(--white); border-radius: 50%; font: 300 1.1rem var(--sans); color: var(--ink); cursor: pointer; }
+
+    .sticky { display: none; }
+
+    @media (max-width: 880px) {
+      body { font-size: 16px; }
+      .hero .wrap, .what .wrap { grid-template-columns: 1fr; row-gap: 32px; }
+      .hero h1 { font-size: 3rem; }
+      .nav img { height: 50px; }
+      .steps { grid-template-columns: 1fr; }
+      .sticky { display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10; transition: opacity .3s, transform .3s; }
+      .sticky .btn { width: 100%; box-shadow: 0 12px 30px -10px rgba(59, 54, 49, .5); }
+      .sticky.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
+      dialog.policy { padding: 30px 22px; }
+    }
+    @media (max-width: 520px) {
+      .benefits { grid-template-columns: 1fr; }
+      .free-tag b { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Clase de prueba gratis · Espai Pilates Reformer · Benissa</div>
+
+  <header class="nav">
+    <div class="wrap">
+      <img src="media/logo-espai-pilates.png" alt="Espai Pilates Reformer" width="150" height="64">
+      <a class="link" href="#reserva">Reservar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="label">Espai Pilates Reformer · Benissa</p>
+          <h1>Tu clase de Pilates Reformer, <em>gratis</em></h1>
+          <p class="lead">Ven a probar el Reformer sin pagar nada y descubre cómo te sientes después de una sesión. Déjanos tus datos y te escribimos para elegir día y hora.</p>
+          <div class="free-tag"><b>0 €</b><span>Clase de prueba</span></div>
+          <ul class="checks">
+            <li>Sin compromiso</li>
+            <li>Te guiamos durante toda la clase</li>
+            <li>En C/ Calpe 5, Benissa, junto a Espai Vital</li>
+          </ul>
+        </div>
+
+        <div class="form-box" id="reserva">
+          <p class="label">Reserva tu plaza</p>
+          <h2>Quiero mi clase gratis</h2>
+          <p>Te escribimos por WhatsApp en menos de 24 horas para cerrar día y hora.</p>
+          <form id="lead-form" data-endpoint="" novalidate>
+            <label class="field"><span>Nombre</span><input name="nombre" autocomplete="given-name" placeholder="Tu nombre" required></label>
+            <label class="field"><span>Teléfono (WhatsApp)</span><input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000" required></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="tu@email.com" required></label>
+            <label class="field"><span>¿Cuándo te va mejor?</span>
+              <select name="horario">
+                <option value="Mañana">Por la mañana</option>
+                <option value="Mediodía">A mediodía</option>
+                <option value="Tarde">Por la tarde</option>
+                <option value="Me da igual">Me da igual</option>
+              </select>
+            </label>
+            <div class="hp" aria-hidden="true"><input name="web" tabindex="-1" autocomplete="off"></div>
+            <label class="check"><input type="checkbox" name="novedades" value="Sí"> Quiero recibir por email promociones y novedades de Espai Pilates Reformer.</label>
+            <button class="btn" type="submit">Quiero mi clase gratis</button>
+            <p class="form-msg" hidden></p>
+            <p class="legal">Responsable: <span data-centro="titular"></span>. Usamos tus datos para contactarte y reservar tu clase y, si marcas la casilla, para enviarte promociones. Puedes ejercer tus derechos en <span data-centro="email"></span>. Más información en la <a href="#privacidad" data-legal="privacidad">política de privacidad</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="what">
+      <div class="wrap">
+        <div>
+          <p class="label">Por qué probarlo</p>
+          <h2>Pilates en <em>Reformer</em></h2>
+          <p class="intro">El Reformer es una máquina con muelles y una plataforma deslizante que acompaña cada movimiento. Trabajas todo el cuerpo con control y sin impacto.</p>
+        </div>
+        <ul class="benefits">
+          <li><i>💪</i><b>Más fuerza</b><span>Tonifica todo el cuerpo, sobre todo el abdomen.</span></li>
+          <li><i>🧘</i><b>Mejor postura</b><span>Ganas estabilidad y flexibilidad.</span></li>
+          <li><i>🌿</i><b>Sin impacto</b><span>Cuidas tus articulaciones mientras entrenas.</span></li>
+          <li><i>✨</i><b>Más energía</b><span>Sales de clase sintiéndote mejor.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="steps-sec">
+      <div class="wrap">
+        <p class="label">Así de fácil</p>
+        <h2>Reserva en <em>1 minuto</em></h2>
+        <ol class="steps">
+          <li><b>Rellena el formulario</b><span>Solo tu nombre, teléfono y email.</span></li>
+          <li><b>Te escribimos</b><span>Por WhatsApp, en menos de 24 horas.</span></li>
+          <li><b>Ven a tu clase</b><span>Elige día y hora y disfruta del Reformer.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="wrap">
+        <p class="label">Preguntas frecuentes</p>
+        <h2>Antes de <em>venir</em></h2>
+        <details><summary>¿Es de verdad gratis?</summary><p>Sí. La clase de prueba no tiene coste ni compromiso. Si te gusta, te contamos los planes que tenemos.</p></details>
+        <details><summary>¿Necesito experiencia?</summary><p>No. Te explicamos cómo funciona el Reformer y te guiamos durante toda la clase.</p></details>
+        <details><summary>¿Qué tengo que llevar?</summary><p>Ropa cómoda con la que puedas moverte bien. Al reservar te contamos todo lo demás.</p></details>
+        <details><summary>¿Dónde estáis?</summary><p>En Espai Pilates Reformer, C/ Calpe 5, Benissa, junto a Espai Vital.</p></details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <p class="label">Clase de prueba</p>
+        <h2>Tu primera clase, <em>gratis</em></h2>
+        <p>Déjanos tus datos y te escribimos para reservarla.</p>
+        <a class="btn" href="#reserva">Quiero mi clase gratis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="foot-name">Espai Pilates Reformer · by Espai Vital</p>
+      <p>C/ Calpe 5 · 03720 Benissa (Alicante)</p>
+      <p><a data-tel href="#">WhatsApp <span data-centro="telefono"></span></a> · <a data-mail href="#"><span data-centro="email"></span></a></p>
+      <p class="foot-legal">© <span id="year"></span> <span data-centro="titular"></span> · <a href="#privacidad" data-legal="privacidad">Política de privacidad</a></p>
+    </div>
+  </footer>
+
+  <dialog class="policy" id="privacidad" aria-labelledby="t-privacidad">
+    <button class="policy-close" type="button" aria-label="Cerrar">✕</button>
+    <h2 id="t-privacidad">Política de privacidad</h2>
+    <p class="date">Última actualización: diciembre de 2026</p>
+    <p>Esta política explica cómo tratamos los datos personales que nos das en esta página, de acuerdo con el Reglamento General de Protección de Datos (RGPD, Reglamento UE 2016/679) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+    <h3>Responsable del tratamiento</h3>
+    <p><span data-centro="titular"></span> (<span data-centro="nombre"></span>), NIF <span data-centro="nif"></span>, <span data-centro="direccion"></span>. Teléfono: <span data-centro="telefono"></span>. Email de contacto: <span data-centro="email"></span>.</p>
+
+    <h3>Qué datos recogemos</h3>
+    <p>Los que escribes en el formulario: nombre, teléfono, email y la franja horaria que prefieres. También guardamos la fecha de envío, desde dónde llegas a la página (por ejemplo, un anuncio en redes sociales) y si aceptas recibir promociones.</p>
+
+    <h3>Para qué los usamos</h3>
+    <ul>
+      <li>Contactarte por teléfono, WhatsApp o email para reservar tu clase de prueba.</li>
+      <li>Solo si marcas la casilla correspondiente: enviarte por email promociones y novedades.</li>
+    </ul>
+    <p>No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos.</p>
+
+    <h3>Base legal</h3>
+    <p>Para gestionar tu clase, la aplicación de medidas precontractuales a petición tuya (art. 6.1.b del RGPD): nos pides que te contactemos para reservar. Para las promociones, tu consentimiento (art. 6.1.a del RGPD), que solo das si marcas esa casilla; puedes reservar sin aceptarlas y retirarlo cuando quieras, sin que afecte al tratamiento hecho antes.</p>
+
+    <h3>Cuánto tiempo los guardamos</h3>
+    <p>Los datos para gestionar la reserva, como máximo 12 meses desde el último contacto si no llegas a hacerte cliente. Si te haces cliente, los conservaremos el tiempo que exijan las obligaciones legales. Los datos para promociones, hasta que te des de baja: cada email incluirá la forma de hacerlo.</p>
+
+    <h3>Quién accede a tus datos</h3>
+    <p>No cedemos tus datos a terceros, salvo obligación legal. Usamos estos proveedores, que los tratan por cuenta nuestra:</p>
+    <ul>
+      <li><strong>Google</strong> (Google Workspace y Google Apps Script): guarda los datos del formulario en una hoja de cálculo. Google puede tratar datos en Estados Unidos y está adherida al Marco de Privacidad de Datos UE-EE. UU.</li>
+      <li><strong>GitHub</strong> (GitHub Pages): alojamiento de esta página.</li>
+    </ul>
+    <p>Al visitar la página, tu navegador se conecta con <strong>Google Fonts</strong> para cargar los tipos de letra, que puede recibir tu dirección IP.</p>
+
+    <h3>Tus derechos</h3>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento, escribiendo a <span data-centro="email"></span>. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+
+    <h3>Cookies</h3>
+    <p>Esta página no usa cookies propias ni de terceros para analítica o publicidad.</p>
+  </dialog>
+
+  <div class="sticky"><a class="btn" href="#reserva">Quiero mi clase gratis</a></div>
+
+  <script>
+    // Datos del centro: se actualizan en toda la página
+    const CENTRO = {
+      nombre: 'Espai Pilates Reformer',
+      titular: 'Clínica Espai Vital SLP',
+      nif: 'B55415186',
+      email: 'info@espaivitalbenissa.com',
+      telefono: '+34 633 38 81 52',
+      direccion: 'C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)',
+    };
+    document.querySelectorAll('[data-centro]').forEach(el => { el.textContent = CENTRO[el.dataset.centro] || ''; });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const waNumber = CENTRO.telefono.replace(/\D/g, '');
+    document.querySelector('[data-tel]').href = 'https://wa.me/' + waNumber;
+    document.querySelector('[data-mail]').href = 'mailto:' + CENTRO.email;
+
+    // Política de privacidad en ventana (también se abre con #privacidad en la URL)
+    const policy = document.getElementById('privacidad');
+    const openPolicy = () => { if (policy.showModal && !policy.open) { policy.showModal(); policy.scrollTop = 0; } };
+    document.querySelectorAll('[data-legal="privacidad"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openPolicy(); }));
+    policy.querySelector('.policy-close').addEventListener('click', () => policy.close());
+    policy.addEventListener('click', e => { if (e.target === policy) policy.close(); });
+    if (location.hash === '#privacidad') openPolicy();
+
+    // Botón fijo del móvil: se oculta cuando el formulario está a la vista
+    const sticky = document.querySelector('.sticky');
+    new IntersectionObserver(([en]) => sticky.classList.toggle('hide', en.isIntersecting))
+      .observe(document.getElementById('reserva'));
+
+    const form = document.getElementById('lead-form');
+    const msg = form.querySelector('.form-msg');
+    const btn = form.querySelector('button[type="submit"]');
+    const btnText = btn.textContent;
+    const show = (text, error) => {
+      msg.textContent = text;
+      msg.classList.toggle('is-error', !!error);
+      msg.hidden = false;
+    };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('web')) return;
+      if (!form.nombre.value.trim()) return show('Escribe tu nombre.', true);
+      if (form.telefono.value.replace(/\D/g, '').length < 9) return show('Escribe tu teléfono para poder contactarte.', true);
+      if (!form.email.value || !form.email.checkValidity()) return show('Revisa tu email.', true);
+
+      data.set('origen', new URLSearchParams(location.search).get('utm_source') || document.referrer || 'directo');
+      const nombre = form.nombre.value.trim().split(' ')[0];
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        // Mientras la hoja no esté conectada, la reserva se envía por WhatsApp
+        const texto = `Hola, quiero mi clase gratis de Pilates Reformer 😊\nNombre: ${form.nombre.value.trim()}\nTeléfono: ${form.telefono.value.trim()}\nHorario: ${form.horario.value}`;
+        location.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(texto);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando';
+      try {
+        await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+        form.reset();
+        show(`¡Gracias${nombre ? ', ' + nombre : ''}! Hemos recibido tu solicitud. Te escribimos por WhatsApp en menos de 24 horas para elegir día y hora.`);
+      } catch (err) {
+        show('No se ha podido enviar. Revisa tu conexión o escríbenos por WhatsApp al ' + CENTRO.telefono + '.', true);
+      }
+      btn.disabled = false;
+      btn.textContent = btnText;
+    });
+  </script>
+</body>
+</html>
