@@ -1158,8 +1158,12 @@ def email_navidad():
                     'Reservar en Chakra', WA_NAV_CHAKRA)
     espai = centro(BASE + '/campanas-octubre/media/logo-espai-vital.png', 190, 62, 'Espai Vital', B,
                    'Espai Vital',
-                   ['Fisioterapia para soltar tensiones', 'Pilates Reformer para empezar el año en forma', 'Tratamientos de estética'],
+                   ['Fisioterapia para soltar tensiones', 'Tratamientos de estética para lucir radiante'],
                    'Reservar en Espai Vital', WA_NAV_ESPAI)
+    pilates = centro(BASE + '/campanas-octubre/media/logo-espai-pilates.png', 190, 81, 'Espai Pilates Reformer', '#7db7a3',
+                     'Espai Pilates Reformer · <strong style="color:#4f8a76;">tu primera clase, gratis</strong>',
+                     ['Prueba el Reformer sin pagar nada', 'Muévete, gana fuerza y empieza el año en forma'],
+                     'Quiero mi clase gratis', BASE + '/pilates-clase-gratis/?utm_source=email-navidad')
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -1173,12 +1177,13 @@ def email_navidad():
       .container {{ width: 100% !important; }}
       .px {{ padding-left: 24px !important; padding-right: 24px !important; }}
       .big {{ font-size: 40px !important; }}
-      .logo-v {{ width: 150px !important; height: auto !important; }}
+      .logo-v {{ width: 92px !important; height: auto !important; }}
+      .logo-c {{ width: 46px !important; height: auto !important; }}
     }}
   </style>
 </head>
 <body style="margin:0;padding:0;background:{BG};">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Entre compras, comidas y prisas, reserva un momento para cuidarte en Chakra o en Espai Vital. Felices fiestas.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Entre compras, comidas y prisas, reserva un momento para cuidarte. Y en Espai Pilates, tu primera clase es gratis.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
     <tr><td align="center" style="padding:24px 12px;">
       <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
@@ -1187,8 +1192,9 @@ def email_navidad():
 
         <tr><td align="center" style="padding:30px 12px 26px;background:#ffffff;">
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
-            <td valign="middle" style="padding:0 22px;"><img src="{BASE}/facial-luminus/media/logo-chakra.png" width="80" height="90" alt="Chakra Wellness Center" style="display:block;border:0;width:80px;height:90px;"></td>
-            <td valign="middle" style="border-left:1px solid {LN};padding:0 22px;"><img src="{BASE}/campanas-octubre/media/logo-espai-vital.png" width="190" height="62" alt="Espai Vital" class="logo-v" style="display:block;border:0;width:190px;height:62px;"></td>
+            <td valign="middle" style="padding:0 14px;"><img src="{BASE}/facial-luminus/media/logo-chakra.png" width="64" height="72" alt="Chakra Wellness Center" class="logo-c" style="display:block;border:0;width:64px;height:72px;"></td>
+            <td valign="middle" style="border-left:1px solid {LN};padding:0 14px;"><img src="{BASE}/campanas-octubre/media/logo-espai-pilates.png" width="140" height="60" alt="Espai Pilates Reformer" class="logo-v" style="display:block;border:0;width:140px;height:60px;"></td>
+            <td valign="middle" style="border-left:1px solid {LN};padding:0 14px;"><img src="{BASE}/campanas-octubre/media/logo-espai-vital.png" width="150" height="49" alt="Espai Vital" class="logo-v" style="display:block;border:0;width:150px;height:49px;"></td>
           </tr></table>
         </td></tr>
 
@@ -1209,6 +1215,7 @@ def email_navidad():
           <p style="margin:0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Elige tu momento</p>
         </td></tr>
         {chakra}
+        {pilates}
         {espai}
 
         <tr><td align="center" bgcolor="{CR2}" style="background:{CR2};padding:36px 24px;">
@@ -1217,9 +1224,10 @@ def email_navidad():
         </td></tr>
 
         <tr><td align="center" style="padding:28px 24px 32px;font-family:{sans};font-size:12px;line-height:1.7;color:{S};background:{CR};">
-          <strong style="color:{T};">Chakra Wellness Center · Espai Vital</strong><br>
+          <strong style="color:{T};">Chakra Wellness Center · Espai Pilates Reformer · Espai Vital</strong><br>
           Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>
-          Chakra: <a href="{WA_NAV_CHAKRA}" style="color:{S};">WhatsApp 633 38 81 52</a> · Espai Vital: <a href="{WA_NAV_ESPAI}" style="color:{S};">WhatsApp 648 79 59 83</a><br><br>
+          Chakra: <a href="{WA_NAV_CHAKRA}" style="color:{S};">WhatsApp 633 38 81 52</a> · Espai Vital: <a href="{WA_NAV_ESPAI}" style="color:{S};">WhatsApp 648 79 59 83</a><br>
+          Espai Pilates Reformer: <a href="https://wa.me/34623701270" style="color:{S};">WhatsApp 623 70 12 70</a> · C/ Calpe 5, Benissa<br><br>
           Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.<br>
           <a href="*|UPDATE_PROFILE|*" style="color:{S};">Actualizar mis datos</a> · <a href="*|UNSUB|*" style="color:{S};">Darme de baja</a>
         </td></tr>
