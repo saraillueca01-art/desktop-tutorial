@@ -1130,7 +1130,109 @@ def email_clase_essential(lang='es'):
 """
 
 
+# ---------- Navidad: regálate salud y paz (mail conjunto Chakra + Espai Vital, paleta crema) ----------
+WA_NAV_CHAKRA = 'https://wa.me/34633388152?text=' + quote('Hola, vengo del mail y quiero regalarme un momento en Chakra estas Navidades 😊')
+WA_NAV_ESPAI = 'https://wa.me/34648795983?text=' + quote('Hola, vengo del mail y quiero regalarme un momento en Espai Vital estas Navidades 😊')
+
+
+def email_navidad():
+    """Navidad 2026: regálate salud y paz. Un mail conjunto para Chakra y Espai Vital."""
+    BG = '#efe6d6'; CR = '#f8f2e7'; CR2 = '#efe4d0'; LN = '#e3d5bd'
+    T = '#3b3631'; S = '#7a7066'; G = '#b8955a'; GT = '#8c6c38'; B = '#5fa8d3'; BT = '#2f6f99'; R = '#a8322d'
+    serif = "Georgia,'Times New Roman',serif"
+    sans = "'Helvetica Neue',Helvetica,Arial,sans-serif"
+    def btn(texto, url, fondo, color='#ffffff'):
+        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{url}" style="display:inline-block;padding:15px 28px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
+    def centro(logo, w, h, alt, color, titulo, ideas, cta, url):
+        lis = ''.join(f'<tr><td style="padding:8px 0;border-bottom:1px solid {LN};font-family:{sans};font-size:15px;color:{T};"><span style="color:{color};">●</span>&nbsp;&nbsp;{x}</td></tr>' for x in ideas)
+        return (f'<tr><td class="px" style="padding:0 40px 18px;background:{CR};">'
+                f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+                f'<td align="center" bgcolor="#ffffff" style="background:#ffffff;border:1px solid {LN};border-top:3px solid {color};padding:28px 26px 30px;">'
+                f'<img src="{logo}" width="{w}" height="{h}" alt="{alt}" style="display:block;border:0;width:{w}px;height:{h}px;margin:0 auto;">'
+                f'<p style="margin:14px 0 12px;font-family:{serif};font-size:21px;color:{T};">{titulo}</p>'
+                f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="text-align:left;margin-bottom:22px;">{lis}</table>'
+                f'{btn(cta, url, color)}</td></tr></table></td></tr>')
+    chakra = centro(BASE + '/facial-luminus/media/logo-chakra.png', 70, 79, 'Chakra Wellness Center', G,
+                    'Chakra Wellness Center',
+                    ['Un facial para llegar radiante a las fiestas', 'Un head spa o un ritual relajante', 'Un momento solo para ti'],
+                    'Reservar en Chakra', WA_NAV_CHAKRA)
+    espai = centro(BASE + '/campanas-octubre/media/logo-espai-vital.png', 190, 62, 'Espai Vital', B,
+                   'Espai Vital',
+                   ['Fisioterapia para soltar tensiones', 'Pilates Reformer para empezar el año en forma', 'Tratamientos de estética'],
+                   'Reservar en Espai Vital', WA_NAV_ESPAI)
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Estas Navidades, regálate salud y paz</title>
+  <style>
+    body {{ margin: 0; padding: 0; background: {BG}; }}
+    @media (max-width: 620px) {{
+      .container {{ width: 100% !important; }}
+      .px {{ padding-left: 24px !important; padding-right: 24px !important; }}
+      .big {{ font-size: 40px !important; }}
+      .logo-v {{ width: 150px !important; height: auto !important; }}
+    }}
+  </style>
+</head>
+<body style="margin:0;padding:0;background:{BG};">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Entre compras, comidas y prisas, reserva un momento para cuidarte en Chakra o en Espai Vital. Felices fiestas.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
+
+        <tr><td align="center" style="padding:0 0 10px;background:{BG};font-family:{sans};font-size:11px;color:{S};">¿No ves bien este email? <a href="*|ARCHIVE|*" style="color:{S};">Ábrelo en el navegador</a></td></tr>
+
+        <tr><td align="center" style="padding:30px 12px 26px;background:#ffffff;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+            <td valign="middle" style="padding:0 22px;"><img src="{BASE}/facial-luminus/media/logo-chakra.png" width="80" height="90" alt="Chakra Wellness Center" style="display:block;border:0;width:80px;height:90px;"></td>
+            <td valign="middle" style="border-left:1px solid {LN};padding:0 22px;"><img src="{BASE}/campanas-octubre/media/logo-espai-vital.png" width="190" height="62" alt="Espai Vital" class="logo-v" style="display:block;border:0;width:190px;height:62px;"></td>
+          </tr></table>
+        </td></tr>
+
+        <tr><td align="center" bgcolor="{R}" style="background:{R};padding:12px 24px;">
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:6px;text-transform:uppercase;color:#ffffff;">✦ Felices fiestas ✦</p>
+        </td></tr>
+
+        <!-- Hero -->
+        <tr><td class="px" align="center" bgcolor="{CR2}" style="background:{CR2};padding:56px 44px 52px;">
+          <p style="margin:0;font-size:30px;line-height:1;">🎄</p>
+          <p style="margin:18px 0 0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:6px;text-transform:uppercase;color:{GT};">Estas Navidades</p>
+          <p class="big" style="margin:14px 0 0;font-family:{serif};font-size:48px;line-height:1.1;color:{T};">Regálate<br><em style="color:{GT};">salud y paz</em></p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:28px auto 0;"><tr><td width="64" style="border-top:1px solid {G};font-size:0;line-height:0;">&nbsp;</td></tr></table>
+          <p style="margin:26px 0 0;font-family:{sans};font-size:17px;line-height:1.75;color:{S};">Diciembre va deprisa: compras, comidas, prisas… Este año, el mejor regalo es <strong style="color:{T};">cuidarte</strong> y llegar a las fiestas sintiéndote bien.</p>
+        </td></tr>
+
+        <tr><td class="px" align="center" style="padding:46px 44px 22px;background:{CR};">
+          <p style="margin:0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Elige tu momento</p>
+        </td></tr>
+        {chakra}
+        {espai}
+
+        <tr><td align="center" bgcolor="{CR2}" style="background:{CR2};padding:36px 24px;">
+          <p style="margin:0;font-family:{serif};font-style:italic;font-size:22px;color:{T};">Gracias por confiar en nosotros este año.</p>
+          <p style="margin:8px 0 0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Felices fiestas y feliz 2027</p>
+        </td></tr>
+
+        <tr><td align="center" style="padding:28px 24px 32px;font-family:{sans};font-size:12px;line-height:1.7;color:{S};background:{CR};">
+          <strong style="color:{T};">Chakra Wellness Center · Espai Vital</strong><br>
+          Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>
+          Chakra: <a href="{WA_NAV_CHAKRA}" style="color:{S};">WhatsApp 633 38 81 52</a> · Espai Vital: <a href="{WA_NAV_ESPAI}" style="color:{S};">WhatsApp 648 79 59 83</a><br><br>
+          Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.<br>
+          <a href="*|UPDATE_PROFILE|*" style="color:{S};">Actualizar mis datos</a> · <a href="*|UNSUB|*" style="color:{S};">Darme de baja</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+"""
+
+
 EMAILS = {
+    'email-navidad': email_navidad(),
     'email-clase-essential': email_clase_essential('es'),
     'email-clase-essential-en': email_clase_essential('en'),
     'email-bons-recordatorio': email_bons_recordatorio(),
