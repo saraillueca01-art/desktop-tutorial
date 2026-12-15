@@ -1368,7 +1368,121 @@ def email_packs_cremas():
 """
 
 
+# ---------- Pilates: empieza en Navidad o en enero con una clase gratis (paleta crema) ----------
+LANDING_PILATES = BASE + '/pilates-clase-gratis/?utm_source=email-enero'
+WA_PILATES = 'https://wa.me/34623701270?text=' + quote('Hola, vengo del mail y quiero mi clase gratis de Pilates 😊')
+
+
+def email_pilates_enero():
+    """Empieza estas Navidades o en enero: clase de prueba gratis en Espai Pilates Reformer."""
+    BG = '#efe6d6'; CR = '#f8f2e7'; CR2 = '#efe4d0'; LN = '#e3d5bd'
+    T = '#3b3631'; S = '#7a7066'; V = '#7db7a3'; VT = '#4f8a76'
+    serif = "Georgia,'Times New Roman',serif"
+    sans = "'Helvetica Neue',Helvetica,Arial,sans-serif"
+    def btn(texto, fondo=V, color='#ffffff'):
+        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{LANDING_PILATES}" style="display:inline-block;padding:17px 36px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
+    def ben(icono, texto):
+        return (f'<td class="col" width="33%" align="center" valign="top" style="padding:0 8px;font-family:{sans};">'
+                f'<p style="margin:0;font-size:26px;">{icono}</p>'
+                f'<p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:{T};">{texto}</p></td>')
+    def resena(texto, autor):
+        return (f'<tr><td style="padding:0 0 14px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+                f'<td bgcolor="#ffffff" style="background:#ffffff;border:1px solid {LN};border-radius:12px;padding:22px 22px 18px;">'
+                f'<p style="margin:0;font-size:14px;letter-spacing:2px;color:#e0a92e;">★★★★★</p>'
+                f'<p style="margin:8px 0 10px;font-family:{serif};font-size:17px;line-height:1.5;color:{T};">“{texto}”</p>'
+                f'<p style="margin:0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{VT};">{autor} · reseña en Google</p>'
+                f'</td></tr></table></td></tr>')
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Empieza ya: tu clase de Pilates Reformer gratis</title>
+  <style>
+    body {{ margin: 0; padding: 0; background: {BG}; }}
+    @media (max-width: 620px) {{
+      .container {{ width: 100% !important; }}
+      .px {{ padding-left: 24px !important; padding-right: 24px !important; }}
+      .big {{ font-size: 40px !important; }}
+      .col {{ display: block !important; width: 100% !important; box-sizing: border-box; padding: 0 0 18px !important; }}
+    }}
+  </style>
+</head>
+<body style="margin:0;padding:0;background:{BG};">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Empieza estas Navidades o en enero: prueba Pilates Reformer con una clase gratis.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
+
+        <tr><td align="center" style="padding:0 0 10px;background:{BG};font-family:{sans};font-size:11px;color:{S};">¿No ves bien este email? <a href="*|ARCHIVE|*" style="color:{S};">Ábrelo en el navegador</a></td></tr>
+
+        <tr><td align="center" style="padding:32px 12px 28px;background:#ffffff;">
+          <img src="{BASE}/campanas-octubre/media/logo-espai-pilates.png" width="220" height="94" alt="Espai Pilates Reformer" style="display:block;border:0;width:220px;height:94px;margin:0 auto;">
+        </td></tr>
+
+        <tr><td align="center" bgcolor="{VT}" style="background:{VT};padding:12px 24px;">
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:#ffffff;">Navidad · Año nuevo</p>
+        </td></tr>
+
+        <!-- Hero -->
+        <tr><td class="px" align="center" bgcolor="{CR2}" style="background:{CR2};padding:54px 44px 52px;">
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:6px;text-transform:uppercase;color:{VT};">¿Este año sí?</p>
+          <p class="big" style="margin:16px 0 0;font-family:{serif};font-size:46px;line-height:1.12;color:{T};">Empieza estas Navidades<br><em style="color:{VT};">o en enero</em></p>
+          <p style="margin:22px 0 0;font-family:{sans};font-size:17px;line-height:1.75;color:{S};">No esperes a que pasen las fiestas para cuidarte. Ven a probar <strong style="color:{T};">Pilates Reformer</strong> y decide después.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:28px auto 0;"><tr><td align="center" bgcolor="{CR}" style="background:{CR};border:1px solid {V};padding:16px 44px 18px;">
+            <p style="margin:0;font-family:{serif};font-size:58px;line-height:1;color:{VT};">GRATIS</p>
+            <p style="margin:8px 0 0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:4px;text-transform:uppercase;color:{T};">Tu primera clase</p>
+          </td></tr></table>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:30px auto 0;"><tr><td>{btn('Quiero mi clase gratis')}</td></tr></table>
+        </td></tr>
+
+        <!-- Beneficios -->
+        <tr><td class="px" style="padding:44px 36px 10px;background:{CR};">
+          <p style="margin:0 0 22px;text-align:center;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{VT};">Empieza el año sintiéndote bien</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+            {ben('💪', 'Más fuerza<br>y tono')}
+            {ben('🧘', 'Mejor postura<br>y flexibilidad')}
+            {ben('🌿', 'Sin impacto<br>en tus articulaciones')}
+          </tr></table>
+        </td></tr>
+
+        <!-- Reseñas -->
+        <tr><td class="px" style="padding:30px 40px 10px;background:{CR};">
+          <p style="margin:0 0 16px;text-align:center;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{VT};">Lo que dicen nuestras alumnas</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            {resena('Reformer Pilates es una experiencia que engancha desde la primera clase. Lo que más me gusta es que trabajas fuerza, y flexibilidad, sin el impacto agresivo de otros entrenamientos.', 'Sofi')}
+            {resena('En mi caso tengo una hernia discal y están todo el tiempo pendientes de modificar los ejercicios para no lesionarme. Y el trabajo muscular se nota. Es brutal!', 'Sandra Milena H.')}
+          </table>
+        </td></tr>
+
+        <tr><td class="px" align="center" style="padding:32px 48px 48px;background:{CR};">
+          <p style="margin:0 0 24px;font-family:{serif};font-style:italic;font-size:21px;line-height:1.5;color:{T};">Déjanos tus datos y te escribimos<br>para elegir día y hora.</p>
+          {btn('Reservar mi clase gratis', T, CR)}
+          <p style="margin:14px 0 0;font-family:{sans};font-size:14px;color:{S};">¿Prefieres escribirnos? <a href="{WA_PILATES}" style="color:{T};font-weight:bold;text-decoration:none;">WhatsApp 623 70 12 70</a></p>
+        </td></tr>
+
+        <tr><td align="center" bgcolor="{CR2}" style="background:{CR2};padding:24px 24px;">
+          <p style="margin:0;font-family:{sans};font-size:13px;line-height:1.7;color:{T};">📍 Espai Pilates Reformer · C/ Calpe 5, Benissa · junto a Espai Vital</p>
+        </td></tr>
+
+        <tr><td align="center" style="padding:28px 24px 32px;font-family:{sans};font-size:12px;line-height:1.7;color:{S};background:{CR};">
+          <strong style="color:{T};">Espai Pilates Reformer · by Espai Vital</strong><br>
+          Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>
+          <a href="{WA_PILATES}" style="color:{S};">WhatsApp 623 70 12 70</a> · <a href="mailto:info@espaivitalbenissa.com" style="color:{S};">info@espaivitalbenissa.com</a><br><br>
+          Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.<br>
+          <a href="*|UPDATE_PROFILE|*" style="color:{S};">Actualizar mis datos</a> · <a href="*|UNSUB|*" style="color:{S};">Darme de baja</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+"""
+
+
 EMAILS = {
+    'email-pilates-enero': email_pilates_enero(),
     'email-packs-cremas': email_packs_cremas(),
     'email-navidad': email_navidad(),
     'email-clase-essential': email_clase_essential('es'),
