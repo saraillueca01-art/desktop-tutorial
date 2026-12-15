@@ -1239,7 +1239,123 @@ def email_navidad():
 """
 
 
+# ---------- Navidad: packs de cremas para regalar en Chakra (paleta crema) ----------
+WA_PACKS = 'https://wa.me/34633388152?text=' + quote('Hola, vengo del mail y quiero información de los packs de cremas para regalar 🎁')
+
+
+def email_packs_cremas():
+    """Packs de cremas al mejor precio para regalar en Navidad, en Chakra."""
+    BG = '#efe6d6'; CR = '#f8f2e7'; CR2 = '#efe4d0'; LN = '#e3d5bd'
+    T = '#3b3631'; S = '#7a7066'; G = '#b8955a'; GT = '#8c6c38'; R = '#a8322d'
+    serif = "Georgia,'Times New Roman',serif"
+    sans = "'Helvetica Neue',Helvetica,Arial,sans-serif"
+    def btn(texto, fondo=T, color=CR):
+        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{WA_PACKS}" style="display:inline-block;padding:17px 34px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
+    def motivo(icono, titulo, texto):
+        return (f'<td class="col" width="33%" align="center" valign="top" style="padding:0 8px;font-family:{sans};">'
+                f'<p style="margin:0;font-size:28px;">{icono}</p>'
+                f'<p style="margin:10px 0 4px;font-family:{serif};font-size:18px;color:{T};">{titulo}</p>'
+                f'<p style="margin:0;font-size:13px;line-height:1.55;color:{S};">{texto}</p></td>')
+    def paso(n, titulo, texto):
+        return (f'<tr><td width="46" valign="top" style="padding:14px 0;">'
+                f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+                f'<td width="32" height="32" align="center" bgcolor="{G}" style="background:{G};border-radius:16px;font-family:{sans};font-size:14px;font-weight:bold;color:#ffffff;">{n}</td></tr></table></td>'
+                f'<td valign="top" style="padding:14px 0;border-bottom:1px solid {LN};font-family:{sans};">'
+                f'<strong style="font-size:15px;color:{T};">{titulo}</strong><br>'
+                f'<span style="font-size:14px;line-height:1.6;color:{S};">{texto}</span></td></tr>')
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Packs de cremas para regalar esta Navidad · Chakra</title>
+  <style>
+    body {{ margin: 0; padding: 0; background: {BG}; }}
+    @media (max-width: 620px) {{
+      .container {{ width: 100% !important; }}
+      .px {{ padding-left: 24px !important; padding-right: 24px !important; }}
+      .big {{ font-size: 40px !important; }}
+      .col {{ display: block !important; width: 100% !important; box-sizing: border-box; padding: 0 0 22px !important; }}
+    }}
+  </style>
+</head>
+<body style="margin:0;padding:0;background:{BG};">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Se acerca la Navidad: en Chakra tenemos packs de cremas al mejor precio, listos para regalar.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
+
+        <tr><td align="center" style="padding:0 0 10px;background:{BG};font-family:{sans};font-size:11px;color:{S};">¿No ves bien este email? <a href="*|ARCHIVE|*" style="color:{S};">Ábrelo en el navegador</a></td></tr>
+
+        <tr><td align="center" style="padding:32px 12px 28px;background:#ffffff;">
+          <img src="{BASE}/facial-luminus/media/logo-chakra.png" width="96" height="108" alt="Chakra Wellness Center by Espai Vital" style="display:block;border:0;width:96px;height:108px;margin:0 auto;">
+        </td></tr>
+
+        <tr><td align="center" bgcolor="{R}" style="background:{R};padding:12px 24px;">
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:#ffffff;">🎁 Ideas de regalo · Navidad</p>
+        </td></tr>
+
+        <!-- Hero -->
+        <tr><td class="px" align="center" bgcolor="{CR2}" style="background:{CR2};padding:54px 44px 52px;">
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:6px;text-transform:uppercase;color:{GT};">Se acerca la Navidad</p>
+          <p class="big" style="margin:16px 0 0;font-family:{serif};font-size:46px;line-height:1.12;color:{T};">Regala <em style="color:{GT};">cuidado</em><br>esta Navidad</p>
+          <p style="margin:22px 0 0;font-family:{sans};font-size:17px;line-height:1.75;color:{S};">En Chakra tenemos <strong style="color:{T};">packs de cremas al mejor precio</strong>, pensados para regalar a quien más quieres… o para darte un capricho.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:30px auto 0;"><tr><td align="center" bgcolor="{CR}" style="background:{CR};border:1px solid {G};padding:16px 34px;">
+            <p style="margin:0;font-family:{serif};font-size:24px;color:{T};">Packs de cremas</p>
+            <p style="margin:4px 0 0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:4px;text-transform:uppercase;color:{R};">Al mejor precio</p>
+          </td></tr></table>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:30px auto 0;"><tr><td>{btn('Quiero mi pack')}</td></tr></table>
+        </td></tr>
+
+        <!-- Por qué -->
+        <tr><td class="px" style="padding:46px 36px 16px;background:{CR};">
+          <p style="margin:0 0 24px;text-align:center;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">El regalo perfecto</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+            {motivo('💝', 'Siempre acierta', 'Un regalo útil que se disfruta cada día.')}
+            {motivo('✨', 'Cuidado de verdad', 'Cremas que recomendamos en el centro.')}
+            {motivo('🎄', 'Mejor precio', 'Packs pensados para estas fiestas.')}
+          </tr></table>
+        </td></tr>
+
+        <!-- Cómo -->
+        <tr><td class="px" style="padding:26px 56px 10px;background:{CR};">
+          <p style="margin:0 0 4px;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:4px;text-transform:uppercase;color:{GT};">Consigue el tuyo</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            {paso('1', 'Escríbenos por WhatsApp', 'Te contamos qué packs tenemos y para quién es cada uno.')}
+            {paso('2', 'Elige tu pack', 'Te ayudamos a acertar con el regalo.')}
+            {paso('3', 'Recógelo en Chakra', 'C/ Benidoleig 31, Benissa.')}
+          </table>
+        </td></tr>
+
+        <tr><td class="px" align="center" style="padding:38px 48px 48px;background:{CR};">
+          <p style="margin:0 0 24px;font-family:{serif};font-style:italic;font-size:21px;line-height:1.5;color:{T};">No lo dejes para el último día:<br>reserva tu pack con tiempo.</p>
+          {btn('Quiero mi pack', G, '#ffffff')}
+          <p style="margin:14px 0 0;font-family:{sans};font-size:14px;color:{S};">WhatsApp <a href="{WA_PACKS}" style="color:{T};font-weight:bold;text-decoration:none;">633 38 81 52</a></p>
+        </td></tr>
+
+        <tr><td align="center" bgcolor="{CR2}" style="background:{CR2};padding:32px 24px;">
+          <p style="margin:0;font-family:{serif};font-style:italic;font-size:21px;color:{T};">Felices fiestas</p>
+          <p style="margin:8px 0 0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Chakra Wellness Center</p>
+        </td></tr>
+
+        <tr><td align="center" style="padding:28px 24px 32px;font-family:{sans};font-size:12px;line-height:1.7;color:{S};background:{CR};">
+          <strong style="color:{T};">Chakra Wellness Center by Espai Vital</strong><br>
+          Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>
+          <a href="{WA_PACKS}" style="color:{S};">WhatsApp 633 38 81 52</a> · <a href="mailto:info@chakracenterbenissa.com" style="color:{S};">info@chakracenterbenissa.com</a><br><br>
+          Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.<br>
+          <a href="*|UPDATE_PROFILE|*" style="color:{S};">Actualizar mis datos</a> · <a href="*|UNSUB|*" style="color:{S};">Darme de baja</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+"""
+
+
 EMAILS = {
+    'email-packs-cremas': email_packs_cremas(),
     'email-navidad': email_navidad(),
     'email-clase-essential': email_clase_essential('es'),
     'email-clase-essential-en': email_clase_essential('en'),
