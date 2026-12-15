@@ -166,6 +166,19 @@
     #kpisCaja .val { font-size: 1.15rem; }
     .cobrar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cobrar .btn { padding: 14px 8px; font-size: 1rem; font-weight: 600; }
+    /* En el móvil, cada factura es una tarjeta y sus botones quedan a la vista */
+    @media (max-width: 700px) {
+      #tFacturas tr:first-child:has(th) { display: none; }
+      #tFacturas tr { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      #tFacturas td { border: 0; padding: 0; }
+      #tFacturas td:last-child { flex-basis: 100%; text-align: left; white-space: normal; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+      #tFacturas td.empty { flex-basis: 100%; }
+      #tMovs tr:first-child:has(th) { display: none; }
+      #tMovs tr { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      #tMovs td { border: 0; padding: 0; }
+      #tMovs td:nth-child(3) { flex-basis: 100%; order: -1; }
+      #tMovs td:last-child { flex-basis: 100%; text-align: left; white-space: normal; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    }
   </style>
 </head>
 <body>
@@ -779,7 +792,7 @@ const NEGOCIOS = {
           <td>${esc(m.categoria)}</td>
           <td class="n ${sg < 0 ? 'neg' : 'pos'}">${eur(sg * c.base)}</td>
           <td class="n">${eur(c.iva)}</td><td class="n">${c.irpf ? eur(-c.irpf) : '—'}</td><td class="n">${eur(c.total)}${conParte && dividido(m) ? `<br><small class="calc">tu parte ${eur(c.total / 2)}</small>` : ''}</td>
-          <td class="n">${m.tipo === 'gasto' ? (urlAdjunto(m.adjunto) ? `<a class="btn small ghost" href="${esc(urlAdjunto(m.adjunto))}" target="_blank" rel="noopener">Ver factura</a> ${m.adjunto.asset && !m.adjunto.enlace && drive ? `<button class="btn small" data-adrive="${m.id}">Subir a Drive</button> ` : ''}` : subiendoAdj.has(m.id) ? '<span class="calc">Subiendo factura…</span> ' : `<label class="btn small adjuntar">Adjuntar factura<input type="file" accept="application/pdf,image/*" data-adjuntar="${m.id}"></label> `) : ''}${m.tipo === 'ingreso' && !m.facturaId && m.origen !== 'shopify' ? `<button class="btn small${c.iva > 0 ? '' : ' ghost'}" data-facturar="${m.id}">${c.iva > 0 || c.irpf > 0 ? 'Hacer factura' : 'Hacer albarán'}</button> ` : ''}${m.facturaId ? `<button class="btn small" data-pdfmov="${m.id}">PDF</button> ` : ''}${(e => e ? `<a class="btn small ghost" href="${esc(e)}" target="_blank" rel="noopener">Drive</a> ` : '')(m.facturaId && (db().facturas || []).find(f => f.id === m.facturaId)?.pdf?.enlace)}<button class="btn small ghost" data-edit="${m.id}">Editar</button> <button class="btn small danger" data-del="${m.id}">✕</button></td>
+          <td class="n">${m.tipo === 'gasto' ? (urlAdjunto(m.adjunto) ? `<a class="btn small ghost" href="${esc(urlAdjunto(m.adjunto))}" target="_blank" rel="noopener">Ver factura</a> ${m.adjunto.asset && !m.adjunto.enlace && drive ? `<button class="btn small" data-adrive="${m.id}">Subir a Drive</button> ` : ''}` : subiendoAdj.has(m.id) ? '<span class="calc">Subiendo factura…</span> ' : `<label class="btn small adjuntar">Adjuntar factura<input type="file" accept="application/pdf,image/*" data-adjuntar="${m.id}"></label> `) : ''}${m.tipo === 'ingreso' && !m.facturaId && m.origen !== 'shopify' ? `<button class="btn small${c.iva > 0 ? '' : ' ghost'}" data-facturar="${m.id}">${c.iva > 0 || c.irpf > 0 ? 'Hacer factura' : 'Hacer albarán'}</button> ` : ''}${m.facturaId ? `<button class="btn small" data-pdfmov="${m.id}">PDF</button> ` : ''}${(e => e ? `<a class="btn small ghost" href="${esc(e)}" target="_blank" rel="noopener">Drive</a> ` : '')(m.facturaId && (db().facturas || []).find(f => f.id === m.facturaId)?.pdf?.enlace)}${m.cobrado === '0' ? `<button class="btn small" data-pagado="${m.id}">${m.tipo === 'gasto' ? 'Marcar pagado' : 'Marcar cobrado'}</button> ` : ''}<button class="btn small ghost" data-edit="${m.id}">Editar</button> <button class="btn small danger" data-del="${m.id}">✕</button></td>
         </tr>`;
       }).join('');
   };
@@ -1961,11 +1974,12 @@ const NEGOCIOS = {
   };
   $('#tFacturas').addEventListener('click', async e => {
     const fila = e.target.closest('[data-f]'); if (!fila) return;
-    const f = db().facturas.find(x => x.id === fila.dataset.f), d = e.target.dataset; if (!f) return;
+    const f = db().facturas.find(x => x.id === fila.dataset.f), d = e.target.closest('button')?.dataset || {}; if (!f) return;
     if (d.pdf !== undefined) descargarFactura(f, neg, !!f.pdf?.enlace);
     if (d.editarf !== undefined) formFactura(f);
     if (d.cobrada !== undefined) {
       f.cobrado = '1'; const m = db().movs.find(x => x.facturaId === f.id); if (m) m.cobrado = '1'; save(); renderFacturas();
+      aviso(`✓ ${nombreDoc(f)} ${f.numero} marcad${esAlbaran(f) ? 'o' : 'a'} como cobrad${esAlbaran(f) ? 'o' : 'a'}`);
     }
     if (d.borrarf !== undefined) {
       if (!await confirmar(`¿Borrar ${esAlbaran(f) ? 'el albarán' : 'la factura'} ${f.numero}? También se borrará su ingreso de Movimientos${f.pdf?.enlace ? ' y su PDF irá a la papelera de Google Drive' : ''}.`)) return;
@@ -2222,7 +2236,12 @@ const NEGOCIOS = {
     if (archivo && m) adjuntarFactura(m, neg, archivo);
   });
   $('#tMovs').onclick = async e => {
-    const { edit, del, facturar, pdfmov, adrive } = e.target.dataset;
+    const { edit, del, facturar, pdfmov, adrive, pagado } = e.target.closest('button,a,label')?.dataset || {};
+    if (pagado) {
+      const m = db().movs.find(x => x.id === pagado); if (!m) return;
+      m.cobrado = '1'; const f = m.facturaId && (db().facturas || []).find(x => x.id === m.facturaId); if (f) f.cobrado = '1';
+      save(); render(); aviso(`✓ Marcado como ${m.tipo === 'gasto' ? 'pagado' : 'cobrado'}`); return;
+    }
     if (adrive) { e.target.disabled = true; aviso('Copiando la factura a Google Drive…'); const r = await adjuntosADrive(); render(); aviso(r.ok ? '✓ Factura copiada a su carpeta de Google Drive' : 'No se pudo copiar a Drive — ' + r.error, !r.ok, r.ok ? 0 : 20000); return; }
     if (facturar) { const m = db().movs.find(x => x.id === facturar); if (m) { go('facturas'); formFactura(null, m); } return; }
     if (pdfmov) { const m = db().movs.find(x => x.id === pdfmov), f = m && db().facturas.find(x => x.id === m.facturaId); if (f) descargarFactura(f, neg, !!f.pdf?.enlace); return; }
