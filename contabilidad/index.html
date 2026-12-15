@@ -1550,7 +1550,8 @@ const NEGOCIOS = {
   // ---------- Facturas en PDF ----------
   // Tus datos de emisora (los mismos para los tres negocios); se cambian en Ajustes
   const CLAVE_EMISOR = 'contabilidad-emisor-v1';
-  const EMISOR_INICIAL = { nombre: 'Sara Illueca Sala', nif: '53632009B', direccion: 'Calle Alicante 5', cp: '03720', ciudad: 'Benissa', provincia: 'Alicante', pais: 'España', email: '', telefono: '', iban: '' };
+  const EMISOR_INICIAL = { nombre: 'Sara Illueca Sala', nif: '53632009B', direccion: 'Calle Alicante 5', cp: '03720', ciudad: 'Benissa', provincia: 'Alicante', pais: 'España', email: '', telefono: '', iban: 'ES86 2100 7126 4202 0013 5209' };
+  const IBAN_FIJO = 'ES86 2100 7126 4202 0013 5209';  // siempre en Observaciones
   let emisor = { ...EMISOR_INICIAL, ...leer(CLAVE_EMISOR) };
   const FE = $('#fEmisor');
   const pintarEmisor = () => Object.keys(EMISOR_INICIAL).forEach(k => { FE[k].value = emisor[k] || ''; });
@@ -1776,8 +1777,8 @@ const NEGOCIOS = {
       doc.setFont('helvetica', 'bold'); doc.text(titulo, M, y); y += 5; doc.setFont('helvetica', 'normal');
       doc.splitTextToSize(txt, W - 2 * M).forEach(p => { doc.text(p, M, y); y += 4.5; }); y += 3;
     };
-    parrafo('Forma de pago', [f.pago, emisor.iban && `IBAN: ${emisor.iban}`].filter(Boolean).join(' · '));
-    parrafo('Observaciones', f.nota);
+    parrafo('Forma de pago', f.pago);
+    parrafo('Observaciones', [f.nota, `Número de cuenta: ${emisor.iban || IBAN_FIJO}`].filter(Boolean).join('\n'));
     // Pie
     doc.setFontSize(8); doc.setTextColor(140);
     doc.text(`${emisor.nombre} · NIF ${emisor.nif} · ${[emisor.direccion, emisor.cp, emisor.ciudad].filter(Boolean).join(', ')}`, W / 2, 285, { align: 'center' });
