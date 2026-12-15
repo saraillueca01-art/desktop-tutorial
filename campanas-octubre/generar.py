@@ -1481,7 +1481,111 @@ def email_pilates_enero():
 """
 
 
+# ---------- Versiones en inglés (packs de cremas y Pilates enero) ----------
+def traducir(html, pares):
+    """Sustituye cada texto en español por su versión en inglés; falla si alguno no aparece."""
+    for es, en in pares:
+        assert es in html, 'No encontrado: ' + es
+        html = html.replace(es, en)
+    return html.replace('<html lang="es">', '<html lang="en">')
+
+
+COMUNES_EN = [
+    ('¿No ves bien este email?', 'Can’t see this email properly?'),
+    ('Ábrelo en el navegador', 'Open it in your browser'),
+    ('Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.',
+     'You’re receiving this email because you’re a client or agreed to receive news from our centre.'),
+    ('Actualizar mis datos', 'Update my details'),
+    ('Darme de baja', 'Unsubscribe'),
+    ('C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)', 'C/ Benidoleig 31, ground floor · 03720 Benissa (Alicante), Spain'),
+]
+
+
+def email_packs_cremas_en():
+    wa_packs = 'https://wa.me/34633388152?text=' + quote("Hi, I'm coming from the email and I'd like information about the gift skincare packs 🎁")
+    wa_lum = 'https://wa.me/34633388152?text=' + quote("Hi, I'm coming from the email and I'd like to give a LUMINUS as a gift 🎁")
+    return traducir(email_packs_cremas(), [
+        (WA_LUMINUS_REGALO, wa_lum), (WA_PACKS, wa_packs),
+        ('<title>Packs de cremas para regalar esta Navidad · Chakra</title>', '<title>Skincare gift packs this Christmas · Chakra</title>'),
+        ('Se acerca la Navidad: packs de cremas al mejor precio y el facial LUMINUS, listos para regalar.',
+         'Christmas is coming: skincare packs at the best price and the LUMINUS facial, ready to give.'),
+        ('🎁 Ideas de regalo · Navidad', '🎁 Gift ideas · Christmas'),
+        ('>Se acerca la Navidad<', '>Christmas is coming<'),
+        ('Regala <em', 'Give the gift of <em'),
+        ('>cuidado</em><br>esta Navidad', '>self-care</em><br>this Christmas'),
+        ('En Chakra tenemos <strong', 'At Chakra we have <strong'),
+        ('>packs de cremas al mejor precio</strong>, pensados para regalar a quien más quieres… o para darte un capricho.',
+         '>skincare packs at the best price</strong>, perfect for someone you love… or as a treat for yourself.'),
+        ('>Packs de cremas<', '>Skincare packs<'),
+        ('>Al mejor precio<', '>At the best price<'),
+        ('>Quiero mi pack<', '>I want my pack<'),
+        ('>El regalo perfecto<', '>The perfect gift<'),
+        ('>Siempre acierta<', '>Always a hit<'),
+        ('>Un regalo útil que se disfruta cada día.<', '>A useful gift to enjoy every day.<'),
+        ('>Cuidado de verdad<', '>Real skincare<'),
+        ('>Cremas que recomendamos en el centro.<', '>Products we recommend at the centre.<'),
+        ('>Mejor precio<', '>Best price<'),
+        ('>Packs pensados para estas fiestas.<', '>Packs put together for the festive season.<'),
+        ('>Consigue el tuyo<', '>Get yours<'),
+        ('>Escríbenos por WhatsApp<', '>Message us on WhatsApp<'),
+        ('>Te contamos qué packs tenemos y para quién es cada uno.<', '>We’ll tell you which packs we have and who each one suits.<'),
+        ('>Elige tu pack<', '>Choose your pack<'),
+        ('>Te ayudamos a acertar con el regalo.<', '>We’ll help you pick the right gift.<'),
+        ('>Recógelo en Chakra<', '>Collect it at Chakra<'),
+        ('>Sigue disponible · Perfecto para regalar<', '>Still available · Perfect as a gift<'),
+        ('alt="Tratamiento facial LUMINUS"', 'alt="LUMINUS facial treatment"'),
+        ('>Nuestro ritual facial de 75 minutos<', '>Our 75-minute facial ritual<'),
+        ('>Luz, frescura y vitalidad para la piel. Un regalo que se nota.<', '>Glow, freshness and vitality for the skin. A gift you can see.<'),
+        ('Diagnóstico facial con escáner', 'Facial skin scan and diagnosis'),
+        ('Limpieza coreana y Lemon Gommage', 'Korean cleanse and Lemon Gommage'),
+        ('Masaje lifting Kobido', 'Kobido lifting massage'),
+        ('Vitamina C liposomada', 'Liposomal vitamin C'),
+        ('Oxígeno Repair + ultrasonidos', 'Oxygen Repair + ultrasound'),
+        ('Mascarilla despigmentante', 'Brightening (anti-pigment) mask'),
+        ('Masaje de manos', 'Hand massage'),
+        ('>Quiero regalar un Luminus<', '>I want to gift a Luminus<'),
+        ('No lo dejes para el último día:<br>reserva tu pack con tiempo.', 'Don’t leave it to the last minute:<br>reserve your pack in good time.'),
+        ('>Felices fiestas<', '>Happy holidays<'),
+    ] + COMUNES_EN)
+
+
+def email_pilates_enero_en():
+    wa = 'https://wa.me/34623701270?text=' + quote("Hi, I'm coming from the email and I'd like my free Pilates class 😊")
+    return traducir(email_pilates_enero(), [
+        (LANDING_PILATES, wa), (WA_PILATES, wa),
+        ('<title>Empieza ya: tu clase de Pilates Reformer gratis</title>', '<title>Start now: your free Pilates Reformer class</title>'),
+        ('Empieza estas Navidades o en enero: prueba Pilates Reformer con una clase gratis.',
+         'Start this Christmas or in January: try Pilates Reformer with a free class.'),
+        ('>Navidad · Año nuevo<', '>Christmas · New Year<'),
+        ('>¿Este año sí?<', '>This is the year<'),
+        ('>Empieza estas Navidades<br><em', '>Start this Christmas<br><em'),
+        ('>o en enero</em>', '>or in January</em>'),
+        ('No esperes a que pasen las fiestas para cuidarte. Ven a probar <strong', 'Don’t wait until the holidays are over to look after yourself. Come and try <strong'),
+        ('</strong> y decide después.', '</strong> and decide afterwards.'),
+        ('>GRATIS<', '>FREE<'),
+        ('>Tu primera clase<', '>Your first class<'),
+        ('>Quiero mi clase gratis<', '>I want my free class<'),
+        ('>Empieza el año sintiéndote bien<', '>Start the year feeling good<'),
+        ('Más fuerza<br>y tono', 'More strength<br>and tone'),
+        ('Mejor postura<br>y flexibilidad', 'Better posture<br>and flexibility'),
+        ('Sin impacto<br>en tus articulaciones', 'Low impact<br>on your joints'),
+        ('>Lo que dicen nuestras alumnas<', '>What our students say<'),
+        ('“Reformer Pilates es una experiencia que engancha desde la primera clase. Lo que más me gusta es que trabajas fuerza, y flexibilidad, sin el impacto agresivo de otros entrenamientos.”',
+         '“Reformer Pilates is an experience that hooks you from the very first class. What I like most is that you work on strength and flexibility without the harsh impact of other workouts.”'),
+        ('“En mi caso tengo una hernia discal y están todo el tiempo pendientes de modificar los ejercicios para no lesionarme. Y el trabajo muscular se nota. Es brutal!”',
+         '“In my case I have a herniated disc, and they’re always adapting the exercises so I don’t get injured. And you really notice the muscle work. It’s amazing!”'),
+        ('Sofi · reseña en Google', 'Sofi · Google review, translated from Spanish'),
+        ('Sandra Milena H. · reseña en Google', 'Sandra Milena H. · Google review, translated from Spanish'),
+        ('Déjanos tus datos y te escribimos<br>para elegir día y hora.', 'Message us on WhatsApp<br>and we’ll find a day and time.'),
+        ('>Reservar mi clase gratis<', '>Book my free class<'),
+        ('¿Prefieres escribirnos? <a', 'Any questions? <a'),
+        ('· junto a Espai Vital', '· next to Espai Vital'),
+    ] + COMUNES_EN)
+
+
 EMAILS = {
+    'email-packs-cremas-en': email_packs_cremas_en(),
+    'email-pilates-enero-en': email_pilates_enero_en(),
     'email-pilates-enero': email_pilates_enero(),
     'email-packs-cremas': email_packs_cremas(),
     'email-navidad': email_navidad(),
