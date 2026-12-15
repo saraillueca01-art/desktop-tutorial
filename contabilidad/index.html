@@ -650,8 +650,14 @@ const NEGOCIOS = {
   const hayLocal = (() => { try { localStorage.setItem('__prueba', '1'); localStorage.removeItem('__prueba'); return true; } catch { return false; } })();
   let alGuardar = () => {};
   let alCambiarNegocio = () => {};  // el Excel de Google Drive lo sustituye cuando está disponible  // la sincronización con tu cuenta lo sustituye cuando está disponible
+  // Claves con cambios de este dispositivo que aún no han llegado a tu cuenta (sobrevive a recargar)
+  const CLAVE_PEND = 'contabilidad-pendientes-v1';
+  const pendientes = new Set(leer(CLAVE_PEND) || []);
+  const marcarPend = (k, si) => { si ? pendientes.add(k) : pendientes.delete(k); try { localStorage.setItem(CLAVE_PEND, JSON.stringify([...pendientes])); } catch { } };
+  let cargandoNube = true;  // durante el arranque no se marca nada
   const escribir = (k, v) => {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento local: queda la nube */ }
+    if (!cargandoNube) marcarPend(k, true);
     alGuardar(k);
     if (Object.values(NEGOCIOS).some(x => x.clave === k)) alCambiarNegocio();
   };
@@ -2304,15 +2310,15 @@ const NEGOCIOS = {
           if (enviado[ruta] === json) continue;
           const t = Math.max(Date.now(), (sello[ruta] || 0) + 1);
           sello[ruta] = t;  // desde ya, cualquier cosa más vieja que llegue se ignora
-          try { await nube.doc(ruta).set({ ...datos, _t: t }); }
+          try { await conTiempo(nube.doc(ruta).set({ ...datos, _t: t })); }
           catch (err) {
             if (err.code !== 'unavailable') throw err;
             await new Promise(r => setTimeout(r, 800 + Math.random() * 800));
-            await nube.doc(ruta).set({ ...datos, _t: t });
+            await conTiempo(nube.doc(ruta).set({ ...datos, _t: t }));
           }
           enviado[ruta] = json;
         }
-        if (versionCambio[k] === v) sucios.delete(k);
+        if (versionCambio[k] === v) { sucios.delete(k); marcarPend(k, false); }
       }
       ultimoError = null;
       nubeEstado('☁️ Guardado en tu cuenta', 'pos');
@@ -2333,6 +2339,7 @@ const NEGOCIOS = {
   };
   const refrescar = () => { fillYears(); if (view !== 'nuevo') render(); };
   // ¿Es más nuevo que lo que ya tengo? (y lo apunta)
+  const conTiempo = (pr, ms = 20000) => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('la cuenta no responde'), { code: 'unavailable' })), ms))]);
   const masNuevo = (ruta, d) => { const t = d?._t || 0; if (t <= (sello[ruta] || 0)) return false; sello[ruta] = t; return true; };
 
   window.claude?.use?.('db').then(async db => {
@@ -2341,7 +2348,8 @@ const NEGOCIOS = {
       nubeEstado('☁️ Conectando con tu cuenta…');
       // 1) Primera lectura: unir lo de la cuenta con lo que hubiera en este dispositivo
       for (const n of Object.keys(NEGOCIOS)) {
-        const doc = await db.doc(`negocios/${n}`).get(), movs = await db.collection(`negocios/${n}/movs`).get();
+        const doc = await conTiempo(db.doc(`negocios/${n}`).get()), movs = await conTiempo(db.collection(`negocios/${n}/movs`).get());
+        const manda = pendientes.has(NEGOCIOS[n].clave);  // cambios de aquí que no llegaron a la cuenta
         const r = doc.exists ? doc.data() : {};
         if (doc.exists) { sello[`negocios/${n}`] = r._t || 0; enviado[`negocios/${n}`] = JSON.stringify(cuerpoNegocio(r)); }
         const remotos = movs.docs.flatMap(x => {
@@ -2349,18 +2357,18 @@ const NEGOCIOS = {
           enviado[ruta] = JSON.stringify({ items: x.data().items || [] }); return x.data().items || [];
         });
         const d = dbs[n];
-        LISTAS.forEach(k => { d[k] = unir(r[k], d[k], k === 'seguidores' ? 'fecha' : 'id'); });
+        LISTAS.forEach(k => { d[k] = manda ? unir(d[k], r[k], k === 'seguidores' ? 'fecha' : 'id') : unir(r[k], d[k], k === 'seguidores' ? 'fecha' : 'id'); });
         d.seguidores.sort((a, b) => a.fecha.localeCompare(b.fecha));
-        d.movs = unir(remotos, d.movs);
+        d.movs = manda ? unir(d.movs, remotos) : unir(remotos, d.movs);
       }
-      const cs = await db.doc('ajustes/carpetas').get();
+      const cs = await conTiempo(db.doc('ajustes/carpetas').get());
       if (cs.exists) { carpetas = { ...carpetas, ...(cs.data().rutas || {}) }; try { localStorage.setItem('contabilidad-carpetas-v1', JSON.stringify(carpetas)); } catch { } }
-      const cp = await db.doc('ajustes/copias').get();
+      const cp = await conTiempo(db.doc('ajustes/copias').get());
       if (cp.exists) { copias = { ...copias, ...cp.data() }; try { localStorage.setItem('contabilidad-copias-v1', JSON.stringify(copias)); } catch { } }
-      const em = await db.doc('ajustes/emisor').get();
+      const em = await conTiempo(db.doc('ajustes/emisor').get());
       if (em.exists) { emisor = { ...emisor, ...sinSello(em.data()) }; try { localStorage.setItem(CLAVE_EMISOR, JSON.stringify(emisor)); } catch { } }
-      else await db.doc('ajustes/emisor').set(emisor);
-      const mt = await db.doc('ajustes/metasTotal').get();
+      else await conTiempo(db.doc('ajustes/emisor').set(emisor));
+      const mt = await conTiempo(db.doc('ajustes/metasTotal').get());
       if (mt.exists) { sello['ajustes/metasTotal'] = mt.data()._t || 0; enviado['ajustes/metasTotal'] = JSON.stringify({ metas: mt.data().metas || [] }); }
       metasTotal = unir(mt.exists ? mt.data().metas : [], metasTotal);
       nube = db;
@@ -2417,6 +2425,7 @@ const NEGOCIOS = {
   document.querySelectorAll('[data-logo]').forEach(img => { img.src = LOGOS[img.dataset.logo]; });
   const init = () => { fillYears(); elegir(neg); };
   init();
+  cargandoNube = false;
 })();
 </script>
 </body>
