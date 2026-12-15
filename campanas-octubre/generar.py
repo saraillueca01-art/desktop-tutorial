@@ -1241,6 +1241,7 @@ def email_navidad():
 
 # ---------- Navidad: packs de cremas para regalar en Chakra (paleta crema) ----------
 WA_PACKS = 'https://wa.me/34633388152?text=' + quote('Hola, vengo del mail y quiero información de los packs de cremas para regalar 🎁')
+WA_LUMINUS_REGALO = 'https://wa.me/34633388152?text=' + quote('Hola, vengo del mail y quiero regalar un LUMINUS 🎁')
 
 
 def email_packs_cremas():
@@ -1281,7 +1282,7 @@ def email_packs_cremas():
   </style>
 </head>
 <body style="margin:0;padding:0;background:{BG};">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Se acerca la Navidad: en Chakra tenemos packs de cremas al mejor precio, listos para regalar.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Se acerca la Navidad: packs de cremas al mejor precio y el facial LUMINUS, listos para regalar.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
     <tr><td align="center" style="padding:24px 12px;">
       <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
@@ -1326,6 +1327,19 @@ def email_packs_cremas():
             {paso('2', 'Elige tu pack', 'Te ayudamos a acertar con el regalo.')}
             {paso('3', 'Recógelo en Chakra', 'C/ Benidoleig 31, Benissa.')}
           </table>
+        </td></tr>
+
+        <!-- LUMINUS -->
+        <tr><td style="padding:40px 0 0;background:{CR};">
+          <a href="{WA_LUMINUS_REGALO}" style="text-decoration:none;"><img src="{BASE}/facial-luminus/media/email-mascarilla.jpg" width="600" alt="Tratamiento facial LUMINUS" style="display:block;border:0;width:100%;max-width:600px;height:auto;"></a>
+        </td></tr>
+        <tr><td class="px" align="center" bgcolor="#3b3631" style="background:#3b3631;padding:42px 56px 46px;">
+          <p style="margin:0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:#e2c58a;">Sigue disponible · Perfecto para regalar</p>
+          <p class="big" style="margin:14px 0 0;font-family:{serif};font-size:46px;line-height:1;letter-spacing:8px;color:#ffffff;">LUMINUS</p>
+          <p style="margin:10px 0 0;font-family:{serif};font-style:italic;font-size:18px;color:#d8d2c6;">Nuestro ritual facial de 75 minutos</p>
+          <p style="margin:18px 0 8px;font-family:{sans};font-size:15px;line-height:1.7;color:#d8d2c6;">Luz, frescura y vitalidad para la piel. Un regalo que se nota.</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="text-align:left;margin:10px 0 28px;"><tr><td style="padding:8px 0;border-bottom:1px solid #e3d5bd;font-family:{sans};font-size:15px;color:#ffffff;"><span style="color:{G};">—</span>&nbsp;&nbsp;Diagnóstico facial con escáner</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e3d5bd;font-family:{sans};font-size:15px;color:#ffffff;"><span style="color:{G};">—</span>&nbsp;&nbsp;Limpieza coreana y Lemon Gommage</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e3d5bd;font-family:{sans};font-size:15px;color:#ffffff;"><span style="color:{G};">—</span>&nbsp;&nbsp;Masaje lifting Kobido</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e3d5bd;font-family:{sans};font-size:15px;color:#ffffff;"><span style="color:{G};">—</span>&nbsp;&nbsp;Vitamina C liposomada</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e3d5bd;font-family:{sans};font-size:15px;color:#ffffff;"><span style="color:{G};">—</span>&nbsp;&nbsp;Oxígeno Repair + ultrasonidos</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e3d5bd;font-family:{sans};font-size:15px;color:#ffffff;"><span style="color:{G};">—</span>&nbsp;&nbsp;Mascarilla despigmentante</td></tr><tr><td style="padding:8px 0;border-bottom:1px solid #e3d5bd;font-family:{sans};font-size:15px;color:#ffffff;"><span style="color:{G};">—</span>&nbsp;&nbsp;Masaje de manos</td></tr></table>
+          {btn('Quiero regalar un Luminus', G, '#ffffff').replace(WA_PACKS, WA_LUMINUS_REGALO)}
         </td></tr>
 
         <tr><td class="px" align="center" style="padding:38px 48px 48px;background:{CR};">
