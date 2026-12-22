@@ -1585,7 +1585,7 @@ def email_pilates_enero_en():
 
 # ---------- Navidad: horario de fiestas, sorteo en Instagram y packs (mail conjunto, paleta crema) ----------
 # Cambiar por el enlace de la publicación del sorteo (o del perfil de Instagram)
-SORTEO_URL = 'https://www.instagram.com/'
+SORTEO_URL = 'https://www.instagram.com/p/DhAUyG_Ok7P/'
 WA_PACKS_NAV = 'https://wa.me/34633388152?text=' + quote('Hola, vengo del mail y quiero un pack de Navidad 🎁')
 WA_ESPAI_NAV = 'https://wa.me/34648795983?text=' + quote('Hola, vengo del mail y quiero pedir cita en Espai Vital 😊')
 
