@@ -1583,7 +1583,125 @@ def email_pilates_enero_en():
     ] + COMUNES_EN)
 
 
+# ---------- Navidad: horario de fiestas, sorteo en Instagram y packs (mail conjunto, paleta crema) ----------
+# Cambiar por el enlace de la publicación del sorteo (o del perfil de Instagram)
+SORTEO_URL = 'https://www.instagram.com/'
+WA_PACKS_NAV = 'https://wa.me/34633388152?text=' + quote('Hola, vengo del mail y quiero un pack de Navidad 🎁')
+WA_ESPAI_NAV = 'https://wa.me/34648795983?text=' + quote('Hola, vengo del mail y quiero pedir cita en Espai Vital 😊')
+
+
+def email_navidad_horario():
+    """Horario de Navidad (Chakra y Pilates cerrados del 24 al 1, Espai Vital abierto), sorteo y packs."""
+    BG = '#efe6d6'; CR = '#f8f2e7'; CR2 = '#efe4d0'; LN = '#e3d5bd'
+    T = '#3b3631'; S = '#7a7066'; G = '#b8955a'; GT = '#8c6c38'; R = '#a8322d'
+    V = '#7db7a3'; B = '#5fa8d3'; BT = '#2f6f99'
+    serif = "Georgia,'Times New Roman',serif"
+    sans = "'Helvetica Neue',Helvetica,Arial,sans-serif"
+    def btn(texto, url, fondo, color='#ffffff'):
+        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{url}" style="display:inline-block;padding:16px 32px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
+    def centro(logo, w, h, alt, color, estado, estado_color, fondo):
+        return (f'<td class="col" width="33%" align="center" valign="top" style="padding:0 5px;">'
+                f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+                f'<td align="center" bgcolor="{fondo}" style="background:{fondo};border:1px solid {LN};border-top:3px solid {color};padding:18px 8px 16px;">'
+                f'<img src="{logo}" width="{w}" height="{h}" alt="{alt}" style="display:block;border:0;width:{w}px;height:{h}px;margin:0 auto;">'
+                f'<p style="margin:12px 0 0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{estado_color};">{estado}</p>'
+                f'</td></tr></table></td>')
+    centros = (centro(BASE + '/facial-luminus/media/logo-chakra.png', 50, 56, 'Chakra Wellness Center', G, 'Cerrado', R, '#ffffff')
+               + centro(BASE + '/campanas-octubre/media/logo-espai-pilates.png', 120, 51, 'Espai Pilates Reformer', V, 'Cerrado', R, '#ffffff')
+               + centro(BASE + '/campanas-octubre/media/logo-espai-vital.png', 120, 39, 'Espai Vital', B, '✓ Abierto', BT, '#eef6fb'))
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Feliz Navidad · Horario de fiestas, sorteo y packs</title>
+  <style>
+    body {{ margin: 0; padding: 0; background: {BG}; }}
+    @media (max-width: 620px) {{
+      .container {{ width: 100% !important; }}
+      .px {{ padding-left: 22px !important; padding-right: 22px !important; }}
+      .big {{ font-size: 42px !important; }}
+      .col {{ display: block !important; width: 100% !important; box-sizing: border-box; padding: 0 0 10px !important; }}
+      .logo-v {{ width: 92px !important; height: auto !important; }}
+      .logo-c {{ width: 46px !important; height: auto !important; }}
+    }}
+  </style>
+</head>
+<body style="margin:0;padding:0;background:{BG};">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Del 24 de diciembre al 1 de enero, Chakra y Espai Pilates cierran y Espai Vital sigue abierto. Y además: sorteo en Instagram y packs de Navidad.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
+
+        <tr><td align="center" style="padding:0 0 10px;background:{BG};font-family:{sans};font-size:11px;color:{S};">¿No ves bien este email? <a href="*|ARCHIVE|*" style="color:{S};">Ábrelo en el navegador</a></td></tr>
+
+        <tr><td align="center" style="padding:28px 12px 24px;background:#ffffff;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+            <td valign="middle" style="padding:0 14px;"><img src="{BASE}/facial-luminus/media/logo-chakra.png" width="64" height="72" alt="Chakra Wellness Center" class="logo-c" style="display:block;border:0;width:64px;height:72px;"></td>
+            <td valign="middle" style="border-left:1px solid {LN};padding:0 14px;"><img src="{BASE}/campanas-octubre/media/logo-espai-pilates.png" width="140" height="60" alt="Espai Pilates Reformer" class="logo-v" style="display:block;border:0;width:140px;height:60px;"></td>
+            <td valign="middle" style="border-left:1px solid {LN};padding:0 14px;"><img src="{BASE}/campanas-octubre/media/logo-espai-vital.png" width="150" height="49" alt="Espai Vital" class="logo-v" style="display:block;border:0;width:150px;height:49px;"></td>
+          </tr></table>
+        </td></tr>
+
+        <!-- Feliz Navidad -->
+        <tr><td class="px" align="center" bgcolor="{R}" style="background:{R};padding:46px 40px 44px;">
+          <p style="margin:0;font-size:30px;line-height:1;">🎄</p>
+          <p class="big" style="margin:16px 0 0;font-family:{serif};font-size:50px;line-height:1.1;color:#ffffff;"><em>¡Feliz Navidad!</em></p>
+          <p style="margin:16px 0 0;font-family:{sans};font-size:16px;line-height:1.7;color:#f6dcd9;">Gracias por cuidarte con nosotros este año. Te contamos lo que tienes que saber para estas fiestas.</p>
+        </td></tr>
+
+        <!-- 1. Horario -->
+        <tr><td class="px" align="center" bgcolor="{CR2}" style="background:{CR2};padding:44px 34px 40px;">
+          <p style="margin:0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Horario de fiestas</p>
+          <p style="margin:12px 0 0;font-family:{serif};font-size:28px;line-height:1.3;color:{T};">Del <strong>24 de diciembre</strong><br>al <strong>1 de enero</strong></p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0;"><tr>{centros}</tr></table>
+          <p style="margin:22px 0 0;font-family:{sans};font-size:15px;line-height:1.7;color:{S};"><strong style="color:{T};">Chakra</strong> y <strong style="color:{T};">Espai Pilates</strong> descansan esos días.<br><strong style="color:{BT};">Espai Vital sigue abierto</strong> para lo que necesites.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:24px auto 0;"><tr><td>{btn('Pedir cita en Espai Vital', WA_ESPAI_NAV, B)}</td></tr></table>
+        </td></tr>
+
+        <!-- 2. Sorteo -->
+        <tr><td class="px" align="center" style="padding:46px 44px 44px;background:{CR};">
+          <p style="margin:0;font-size:32px;line-height:1;">🎁</p>
+          <p style="margin:14px 0 0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{R};">Sorteo activo</p>
+          <p style="margin:12px 0 0;font-family:{serif};font-size:30px;line-height:1.25;color:{T};">¡Participa en nuestro<br><em style="color:{GT};">sorteo de Navidad</em>!</p>
+          <p style="margin:16px 0 24px;font-family:{sans};font-size:15px;line-height:1.7;color:{S};">Lo tenemos en Instagram. Entra, mira cómo participar y mucha suerte.</p>
+          {btn('Participar en Instagram', SORTEO_URL, T, CR)}
+        </td></tr>
+
+        <!-- 3. Packs -->
+        <tr><td style="padding:0;background:{CR};"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid {LN};font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+        <tr><td class="px" align="center" style="padding:44px 44px 48px;background:{CR};">
+          <p style="margin:0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">A la venta en Chakra</p>
+          <p style="margin:12px 0 0;font-family:{serif};font-size:30px;line-height:1.25;color:{T};">Packs de Navidad<br><em style="color:{GT};">para regalar</em></p>
+          <p style="margin:16px 0 0;font-family:{sans};font-size:15px;line-height:1.7;color:{S};">Packs de cremas al mejor precio y el facial <strong style="color:{T};">LUMINUS</strong>, el regalo perfecto para quien más quieres… o para ti.</p>
+          <p style="margin:12px 0 24px;font-family:{sans};font-size:14px;font-weight:bold;color:{R};">Consíguelos antes del 24 de diciembre.</p>
+          {btn('Quiero un pack', WA_PACKS_NAV, G)}
+        </td></tr>
+
+        <!-- Cierre -->
+        <tr><td align="center" bgcolor="{CR2}" style="background:{CR2};padding:36px 24px;">
+          <p style="margin:0;font-family:{serif};font-style:italic;font-size:23px;color:{T};">Felices fiestas y feliz 2027</p>
+          <p style="margin:8px 0 0;font-family:{sans};font-size:12px;letter-spacing:2px;color:{S};">El equipo de Chakra, Espai Pilates y Espai Vital ♡</p>
+        </td></tr>
+
+        <tr><td align="center" style="padding:28px 24px 32px;font-family:{sans};font-size:12px;line-height:1.7;color:{S};background:{CR};">
+          <strong style="color:{T};">Chakra Wellness Center · Espai Pilates Reformer · Espai Vital</strong><br>
+          Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>
+          Chakra: <a href="{WA_PACKS_NAV}" style="color:{S};">633 38 81 52</a> · Espai Vital: <a href="{WA_ESPAI_NAV}" style="color:{S};">648 79 59 83</a> · Pilates: <a href="https://wa.me/34623701270" style="color:{S};">623 70 12 70</a><br><br>
+          Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.<br>
+          <a href="*|UPDATE_PROFILE|*" style="color:{S};">Actualizar mis datos</a> · <a href="*|UNSUB|*" style="color:{S};">Darme de baja</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+"""
+
+
 EMAILS = {
+    'email-navidad-horario': email_navidad_horario(),
     'email-packs-cremas-en': email_packs_cremas_en(),
     'email-pilates-enero-en': email_pilates_enero_en(),
     'email-pilates-enero': email_pilates_enero(),
