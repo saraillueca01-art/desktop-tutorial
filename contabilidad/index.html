@@ -194,7 +194,7 @@
       <img id="logoNeg" class="logo-neg" alt="">
       <h1 id="titulo">Contabilidad</h1>
       <div id="nube" class="calc" style="margin:2px 0 4px">📱 Guardado en este dispositivo</div>
-      <div class="calc" style="font-size:.72rem;opacity:.7">Versión del 22/12 · v4</div>
+      <div class="calc" style="font-size:.72rem;opacity:.7">Versión del 22/12 · v5</div>
       <p>La contabilidad de tus tres negocios. En Brisa Creative eliges en cada movimiento si es solo tuyo o se divide entre dos.</p>
     </div>
     <div class="row solo-negocio">
@@ -1994,12 +1994,29 @@ const NEGOCIOS = {
     aviso(`✓ ${que} ${palabra}${fem} · guardando en tu cuenta…`, false, 30000);
     const clave = NEGOCIOS[n].clave, hasta = Date.now() + 30000;
     while (sucios.has(clave) && Date.now() < hasta) await new Promise(r => setTimeout(r, 300));
-    try {
-      let ok;
-      if (f) { const r = await conTiempo(nube.doc(`negocios/${n}`).get()); ok = (r.data()?.facturas || []).some(x => x.id === f.id && x.cobrado === '1'); }
-      else { const m = ms[0], r = await conTiempo(nube.doc(`negocios/${n}/movs/${m.fecha.slice(0, 7)}`).get()); ok = (r.data()?.items || []).some(x => x.id === m.id && x.cobrado === '1'); }
-      aviso(ok ? `✓ ${que} ${palabra}${fem} y guardad${fem} en tu cuenta` : `⚠️ ${que} sale ${palabra}${fem} aquí, pero tu cuenta aún no lo tiene${ultimoError ? ' (' + (ultimoError.message || ultimoError.code) + ')' : ''}. Se reintentará; si al recargar vuelve a «Pendiente», avísame.`, !ok, ok ? 4000 : 20000);
-    } catch (err) { aviso(`⚠️ ${que} sale ${palabra}${fem} aquí, pero no se pudo comprobar tu cuenta (${err.message || err.code}).`, true, 20000); }
+    // Rutas que deben quedar con «cobrado» en la cuenta
+    const rutas = [];
+    if (f) rutas.push([`negocios/${n}`, dd => (dd?.facturas || []).some(x => x.id === f.id && x.cobrado === '1')]);
+    ms.forEach(m => rutas.push([`negocios/${n}/movs/${m.fecha.slice(0, 7)}`, dd => (dd?.items || []).some(x => x.id === m.id && x.cobrado === '1')]));
+    let fallo = null, ok = false;
+    for (let intento = 0; intento < 4 && !ok; intento++) {
+      ok = true;
+      for (const [ruta, tiene] of rutas) {
+        try {
+          const r = await conTiempo(nube.doc(ruta).get());
+          if (tiene(r.data())) continue;
+          // No está: se envía otra vez directamente, sin fiarse de lo que se creía enviado
+          ok = false; delete enviado[ruta];
+          const datos = limpio(partesDe(n)[ruta]), t = Math.max(Date.now(), (sello[ruta] || 0) + 1);
+          sello[ruta] = t;
+          await conTiempo(nube.doc(ruta).set({ ...datos, _t: t }));
+          enviado[ruta] = JSON.stringify(datos);
+        } catch (err) { ok = false; fallo = err; }
+      }
+      if (!ok) await new Promise(r => setTimeout(r, 1500));
+    }
+    if (ok) { marcarPend(clave, false); aviso(`✓ ${que} ${palabra}${fem} y guardad${fem} en tu cuenta`, false, 5000); }
+    else { marcarPend(clave, true); aviso(`⚠️ ${que} sale ${palabra}${fem} aquí, pero tu cuenta no lo acepta${fallo ? ': ' + (fallo.message || fallo.code) : ''}. Haz una captura de este mensaje y mándamela.`, true, 30000); }
   };
   $('#tFacturas').addEventListener('click', async e => {
     const fila = e.target.closest('[data-f]'); if (!fila) return;
