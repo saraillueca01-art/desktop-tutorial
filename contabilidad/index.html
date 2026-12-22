@@ -194,7 +194,7 @@
       <img id="logoNeg" class="logo-neg" alt="">
       <h1 id="titulo">Contabilidad</h1>
       <div id="nube" class="calc" style="margin:2px 0 4px">📱 Guardado en este dispositivo</div>
-      <div class="calc" style="font-size:.72rem;opacity:.7">Versión del 22/12 · v5</div>
+      <div class="calc" style="font-size:.72rem;opacity:.7">Versión del 22/12 · v6</div>
       <p>La contabilidad de tus tres negocios. En Brisa Creative eliges en cada movimiento si es solo tuyo o se divide entre dos.</p>
     </div>
     <div class="row solo-negocio">
@@ -656,6 +656,8 @@ const NEGOCIOS = {
   const pendientes = new Set(leer(CLAVE_PEND) || []);
   const marcarPend = (k, si) => { si ? pendientes.add(k) : pendientes.delete(k); try { localStorage.setItem(CLAVE_PEND, JSON.stringify([...pendientes])); } catch { } };
   let cargandoNube = true;  // durante el arranque no se marca nada
+  // Lo que llega de la cuenta viene congelado (no se puede cambiar): se copia antes de usarlo
+  const datosDe = s => { const v = s?.data?.(); return v == null ? v : JSON.parse(JSON.stringify(v)); };
   const escribir = (k, v) => {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento local: queda la nube */ }
     if (!cargandoNube) marcarPend(k, true);
@@ -1530,7 +1532,7 @@ const NEGOCIOS = {
         const lease = await nube.doc('ajustes/copias').acquire({ holder: nuevoId(), ttlMs: 120000 });
         if (!lease.acquired) return;
         const d = await nube.doc('ajustes/copias').get();
-        if (d.exists) copias = { ...copias, ...sinSello(d.data()) };
+        if (d.exists) copias = { ...copias, ...sinSello(datosDe(d)) };
         if (copias.huella === huella()) return;
       }
       await copiaEnDrive(); pintarCopias();
@@ -1797,7 +1799,7 @@ const NEGOCIOS = {
   const enlaceDrive = p => p.webViewLink || p.viewUrl || p.alternateLink || (p.id ? `https://drive.google.com/file/d/${p.id}/view` : '');
   // Devuelve el id de la carpeta (creándola si hace falta). En cola, para no crear la misma dos veces.
   const carpeta = partes => (colaCarpetas = colaCarpetas.catch(() => {}).then(async () => {
-    if (nube) { try { const d = await nube.doc('ajustes/carpetas').get(); if (d.exists) carpetas = { ...carpetas, ...(d.data().rutas || {}) }; } catch { } }
+    if (nube) { try { const d = await nube.doc('ajustes/carpetas').get(); if (d.exists) carpetas = { ...carpetas, ...(datosDe(d).rutas || {}) }; } catch { } }
     let padre = null;
     for (let i = 0; i < partes.length; i++) {
       const ruta = partes.slice(0, i + 1).join('/');
@@ -2004,7 +2006,7 @@ const NEGOCIOS = {
       for (const [ruta, tiene] of rutas) {
         try {
           const r = await conTiempo(nube.doc(ruta).get());
-          if (tiene(r.data())) continue;
+          if (tiene(datosDe(r))) continue;
           // No está: se envía otra vez directamente, sin fiarse de lo que se creía enviado
           ok = false; delete enviado[ruta];
           const datos = limpio(partesDe(n)[ruta]), t = Math.max(Date.now(), (sello[ruta] || 0) + 1);
@@ -2383,11 +2385,11 @@ const NEGOCIOS = {
       for (const n of Object.keys(NEGOCIOS)) {
         const doc = await conTiempo(db.doc(`negocios/${n}`).get()), movs = await conTiempo(db.collection(`negocios/${n}/movs`).get());
         const manda = pendientes.has(NEGOCIOS[n].clave);  // cambios de aquí que no llegaron a la cuenta
-        const r = doc.exists ? doc.data() : {};
+        const r = doc.exists ? datosDe(doc) : {};
         if (doc.exists) { sello[`negocios/${n}`] = r._t || 0; enviado[`negocios/${n}`] = JSON.stringify(cuerpoNegocio(r)); }
         const remotos = movs.docs.flatMap(x => {
-          const ruta = `negocios/${n}/movs/${x.id}`; sello[ruta] = x.data()._t || 0;
-          enviado[ruta] = JSON.stringify({ items: x.data().items || [] }); return x.data().items || [];
+          const ruta = `negocios/${n}/movs/${x.id}`; sello[ruta] = datosDe(x)._t || 0;
+          enviado[ruta] = JSON.stringify({ items: datosDe(x).items || [] }); return datosDe(x).items || [];
         });
         const d = dbs[n];
         LISTAS.forEach(k => { d[k] = manda ? unir(d[k], r[k], k === 'seguidores' ? 'fecha' : 'id') : unir(r[k], d[k], k === 'seguidores' ? 'fecha' : 'id'); });
@@ -2395,15 +2397,15 @@ const NEGOCIOS = {
         d.movs = manda ? unir(d.movs, remotos) : unir(remotos, d.movs);
       }
       const cs = await conTiempo(db.doc('ajustes/carpetas').get());
-      if (cs.exists) { carpetas = { ...carpetas, ...(cs.data().rutas || {}) }; try { localStorage.setItem('contabilidad-carpetas-v1', JSON.stringify(carpetas)); } catch { } }
+      if (cs.exists) { carpetas = { ...carpetas, ...(datosDe(cs).rutas || {}) }; try { localStorage.setItem('contabilidad-carpetas-v1', JSON.stringify(carpetas)); } catch { } }
       const cp = await conTiempo(db.doc('ajustes/copias').get());
-      if (cp.exists) { copias = { ...copias, ...cp.data() }; try { localStorage.setItem('contabilidad-copias-v1', JSON.stringify(copias)); } catch { } }
+      if (cp.exists) { copias = { ...copias, ...datosDe(cp) }; try { localStorage.setItem('contabilidad-copias-v1', JSON.stringify(copias)); } catch { } }
       const em = await conTiempo(db.doc('ajustes/emisor').get());
-      if (em.exists) { emisor = { ...emisor, ...sinSello(em.data()) }; try { localStorage.setItem(CLAVE_EMISOR, JSON.stringify(emisor)); } catch { } }
+      if (em.exists) { emisor = { ...emisor, ...sinSello(datosDe(em)) }; try { localStorage.setItem(CLAVE_EMISOR, JSON.stringify(emisor)); } catch { } }
       else await conTiempo(db.doc('ajustes/emisor').set(emisor));
       const mt = await conTiempo(db.doc('ajustes/metasTotal').get());
-      if (mt.exists) { sello['ajustes/metasTotal'] = mt.data()._t || 0; enviado['ajustes/metasTotal'] = JSON.stringify({ metas: mt.data().metas || [] }); }
-      metasTotal = unir(mt.exists ? mt.data().metas : [], metasTotal);
+      if (mt.exists) { sello['ajustes/metasTotal'] = datosDe(mt)._t || 0; enviado['ajustes/metasTotal'] = JSON.stringify({ metas: datosDe(mt).metas || [] }); }
+      metasTotal = unir(mt.exists ? datosDe(mt).metas : [], metasTotal);
       nube = db;
       alGuardar = k => { versionCambio[k] = (versionCambio[k] || 0) + 1; sucios.add(k); programar(); };
       // Guardar la unión (sube solo lo que faltaba en la cuenta y deja la copia local al día)
@@ -2418,8 +2420,8 @@ const NEGOCIOS = {
       Object.keys(NEGOCIOS).forEach(n => {
         db.doc(`negocios/${n}`).onSnapshot(snap => {
           const ruta = `negocios/${n}`;
-          if (snap.metadata.hasPendingWrites || !snap.exists || sucios.has(NEGOCIOS[n].clave) || !masNuevo(ruta, snap.data())) return;
-          const cuerpo = cuerpoNegocio(snap.data()), json = JSON.stringify(cuerpo);
+          if (snap.metadata.hasPendingWrites || !snap.exists || sucios.has(NEGOCIOS[n].clave) || !masNuevo(ruta, datosDe(snap))) return;
+          const cuerpo = cuerpoNegocio(datosDe(snap)), json = JSON.stringify(cuerpo);
           if (enviado[ruta] === json) return;
           enviado[ruta] = json;
           LISTAS.forEach(k => { dbs[n][k] = cuerpo[k]; });
@@ -2431,8 +2433,8 @@ const NEGOCIOS = {
           const nuevos = {};
           snap.docs.forEach(x => {
             const ruta = `negocios/${n}/movs/${x.id}`;
-            if (!masNuevo(ruta, x.data())) return;
-            const items = x.data().items || [], j = JSON.stringify({ items });
+            if (!masNuevo(ruta, datosDe(x))) return;
+            const items = datosDe(x).items || [], j = JSON.stringify({ items });
             if (enviado[ruta] !== j) { enviado[ruta] = j; nuevos[x.id] = items; }
           });
           if (!Object.keys(nuevos).length) return;
@@ -2442,9 +2444,9 @@ const NEGOCIOS = {
       });
       db.doc('ajustes/metasTotal').onSnapshot(snap => {
         const ruta = 'ajustes/metasTotal';
-        if (snap.metadata.hasPendingWrites || !snap.exists || sucios.has(CLAVE_METAS_TOTAL) || !masNuevo(ruta, snap.data())) return;
-        const j = JSON.stringify({ metas: snap.data().metas || [] }); if (enviado[ruta] === j) return;
-        enviado[ruta] = j; metasTotal = snap.data().metas || [];
+        if (snap.metadata.hasPendingWrites || !snap.exists || sucios.has(CLAVE_METAS_TOTAL) || !masNuevo(ruta, datosDe(snap))) return;
+        const j = JSON.stringify({ metas: datosDe(snap).metas || [] }); if (enviado[ruta] === j) return;
+        enviado[ruta] = j; metasTotal = datosDe(snap).metas || [];
         try { localStorage.setItem(CLAVE_METAS_TOTAL, JSON.stringify(metasTotal)); } catch { }
         refrescar();
       });
