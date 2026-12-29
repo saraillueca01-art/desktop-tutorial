@@ -1700,7 +1700,120 @@ def email_navidad_horario():
 """
 
 
+# ---------- Ofertas de enero: LUMINUS continúa (Chakra) y primera clase gratis (Pilates) ----------
+WA_LUMINUS_ENERO = 'https://wa.me/34633388152?text=' + quote('Hola, vengo del mail y quiero reservar mi LUMINUS de enero 😊')
+
+
+def email_luminus_enero():
+    """LUMINUS ha tenido tanto éxito que continúa en enero."""
+    BG = '#efe6d6'; CR = '#f8f2e7'; CR2 = '#efe4d0'; LN = '#e3d5bd'
+    T = '#3b3631'; S = '#7a7066'; G = '#b8955a'; GT = '#8c6c38'; N = '#3b3631'
+    serif = "Georgia,'Times New Roman',serif"
+    sans = "'Helvetica Neue',Helvetica,Arial,sans-serif"
+    def btn(texto, fondo=G, color='#ffffff'):
+        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{WA_LUMINUS_ENERO}" style="display:inline-block;padding:17px 36px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
+    lista = ['Diagnóstico facial con escáner', 'Limpieza coreana y Lemon Gommage', 'Masaje lifting Kobido', 'Vitamina C liposomada',
+             'Oxígeno Repair + ultrasonidos', 'Mascarilla despigmentante', 'Masaje de manos']
+    items = ''.join(f'<tr><td style="padding:9px 0;border-bottom:1px solid {LN};font-family:{sans};font-size:15px;color:{T};"><span style="color:{G};">—</span>&nbsp;&nbsp;{x}</td></tr>' for x in lista)
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>LUMINUS continúa en enero · Chakra</title>
+  <style>
+    body {{ margin: 0; padding: 0; background: {BG}; }}
+    @media (max-width: 620px) {{
+      .container {{ width: 100% !important; }}
+      .px {{ padding-left: 24px !important; padding-right: 24px !important; }}
+      .big {{ font-size: 40px !important; }}
+      .huge {{ font-size: 50px !important; letter-spacing: 6px !important; }}
+    }}
+  </style>
+</head>
+<body style="margin:0;padding:0;background:{BG};">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Ha tenido tanto éxito que seguimos: el facial LUMINUS continúa en enero en Chakra.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG};">
+    <tr><td align="center" style="padding:24px 12px;">
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:{CR};">
+
+        <tr><td align="center" style="padding:0 0 10px;background:{BG};font-family:{sans};font-size:11px;color:{S};">¿No ves bien este email? <a href="*|ARCHIVE|*" style="color:{S};">Ábrelo en el navegador</a></td></tr>
+
+        <tr><td align="center" style="padding:32px 12px 28px;background:#ffffff;">
+          <img src="{BASE}/facial-luminus/media/logo-chakra.png" width="96" height="108" alt="Chakra Wellness Center by Espai Vital" style="display:block;border:0;width:96px;height:108px;margin:0 auto;">
+        </td></tr>
+
+        <tr><td align="center" bgcolor="{G}" style="background:{G};padding:12px 24px;">
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:#ffffff;">Ofertas de enero</p>
+        </td></tr>
+
+        <!-- Hero -->
+        <tr><td class="px" align="center" bgcolor="{CR2}" style="background:{CR2};padding:52px 44px 48px;">
+          <p style="margin:0;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Ha tenido tanto éxito que…</p>
+          <p class="big" style="margin:16px 0 0;font-family:{serif};font-size:46px;line-height:1.12;color:{T};"><em style="color:{GT};">¡Seguimos!</em></p>
+          <p class="huge" style="margin:20px 0 0;font-family:{serif};font-size:62px;line-height:1;letter-spacing:10px;color:{T};">LUMINUS</p>
+          <p style="margin:10px 0 0;font-family:{sans};font-size:13px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Continúa en enero</p>
+          <p style="margin:22px 0 0;font-family:{sans};font-size:17px;line-height:1.75;color:{S};">Os ha encantado, así que nuestro ritual facial se queda. Ideal para devolverle a tu piel la luz después de las fiestas.</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:30px auto 0;"><tr><td>{btn('Reservar mi Luminus', N, CR)}</td></tr></table>
+        </td></tr>
+
+        <tr><td style="padding:0;background:{CR};">
+          <a href="{WA_LUMINUS_ENERO}" style="text-decoration:none;"><img src="{BASE}/facial-luminus/media/email-mascarilla.jpg" width="600" alt="Tratamiento facial LUMINUS" style="display:block;border:0;width:100%;max-width:600px;height:auto;"></a>
+        </td></tr>
+
+        <!-- Qué incluye -->
+        <tr><td class="px" align="center" style="padding:42px 56px 8px;background:{CR};">
+          <p style="margin:0;font-family:{sans};font-size:11px;font-weight:bold;letter-spacing:5px;text-transform:uppercase;color:{GT};">Tu ritual de 75 minutos</p>
+          <p style="margin:12px 0 0;font-family:{serif};font-size:26px;line-height:1.3;color:{T};">Todo lo que incluye</p>
+        </td></tr>
+        <tr><td class="px" style="padding:16px 80px 0;background:{CR};">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{items}</table>
+        </td></tr>
+
+        <tr><td class="px" align="center" style="padding:40px 48px 48px;background:{CR};">
+          <p style="margin:0 0 24px;font-family:{serif};font-style:italic;font-size:21px;line-height:1.5;color:{T};">Empieza el año con la piel<br>luminosa, fresca y descansada.</p>
+          {btn('Reservar mi Luminus')}
+          <p style="margin:14px 0 0;font-family:{sans};font-size:14px;color:{S};">WhatsApp <a href="{WA_LUMINUS_ENERO}" style="color:{T};font-weight:bold;text-decoration:none;">633 38 81 52</a></p>
+        </td></tr>
+
+        <tr><td align="center" style="padding:28px 24px 32px;font-family:{sans};font-size:12px;line-height:1.7;color:{S};background:{CR};border-top:1px solid {LN};">
+          <strong style="color:{T};">Chakra Wellness Center by Espai Vital</strong><br>
+          Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>
+          <a href="{WA_LUMINUS_ENERO}" style="color:{S};">WhatsApp 633 38 81 52</a> · <a href="mailto:info@chakracenterbenissa.com" style="color:{S};">info@chakracenterbenissa.com</a><br><br>
+          Recibes este email porque eres cliente o aceptaste recibir novedades de nuestro centro.<br>
+          <a href="*|UPDATE_PROFILE|*" style="color:{S};">Actualizar mis datos</a> · <a href="*|UNSUB|*" style="color:{S};">Darme de baja</a>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+"""
+
+
+def email_pilates_enero_gratis():
+    """Ofertas de enero: primera clase gratis en Espai Pilates (variante del mail de Navidad)."""
+    html = email_pilates_enero()
+    for viejo, nuevo in [
+        (LANDING_PILATES, BASE + '/pilates-clase-gratis/?utm_source=email-ofertas-enero'),
+        ('<title>Empieza ya: tu clase de Pilates Reformer gratis</title>', '<title>Enero: tu primera clase de Pilates Reformer, gratis</title>'),
+        ('Empieza estas Navidades o en enero: prueba Pilates Reformer con una clase gratis.', 'Todo enero, tu primera clase de Pilates Reformer es gratis.'),
+        ('>Navidad · Año nuevo<', '>Ofertas de enero<'),
+        ('>¿Este año sí?<', '>Año nuevo, propósito nuevo<'),
+        ('>Empieza estas Navidades<br><em', '>Durante todo enero<br><em'),
+        ('>o en enero</em>', '>tu primera clase, gratis</em>'),
+        ('No esperes a que pasen las fiestas para cuidarte. Ven a probar <strong', 'Si este año quieres moverte más y sentirte mejor, empieza probando <strong'),
+        ('</strong> y decide después.', '</strong> sin pagar nada.'),
+    ]:
+        assert viejo in html, viejo
+        html = html.replace(viejo, nuevo)
+    return html
+
+
 EMAILS = {
+    'email-luminus-enero': email_luminus_enero(),
+    'email-pilates-ofertas-enero': email_pilates_enero_gratis(),
     'email-navidad-horario': email_navidad_horario(),
     'email-packs-cremas-en': email_packs_cremas_en(),
     'email-pilates-enero-en': email_pilates_enero_en(),
