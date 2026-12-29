@@ -1711,7 +1711,7 @@ def email_luminus_enero():
     serif = "Georgia,'Times New Roman',serif"
     sans = "'Helvetica Neue',Helvetica,Arial,sans-serif"
     def btn(texto, fondo=G, color='#ffffff'):
-        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{WA_LUMINUS_ENERO}" style="display:inline-block;padding:17px 36px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
+        return f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="{fondo}" style="background:{fondo};border-radius:40px;"><a href="{LANDING}?utm_source=email-luminus-enero" style="display:inline-block;padding:17px 36px;font-family:{sans};font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:{color};text-decoration:none;">{texto}</a></td></tr></table>'
     lista = ['Diagnóstico facial con escáner', 'Limpieza coreana y Lemon Gommage', 'Masaje lifting Kobido', 'Vitamina C liposomada',
              'Oxígeno Repair + ultrasonidos', 'Mascarilla despigmentante', 'Masaje de manos']
     items = ''.join(f'<tr><td style="padding:9px 0;border-bottom:1px solid {LN};font-family:{sans};font-size:15px;color:{T};"><span style="color:{G};">—</span>&nbsp;&nbsp;{x}</td></tr>' for x in lista)
@@ -1759,7 +1759,7 @@ def email_luminus_enero():
         </td></tr>
 
         <tr><td style="padding:0;background:{CR};">
-          <a href="{WA_LUMINUS_ENERO}" style="text-decoration:none;"><img src="{BASE}/facial-luminus/media/email-mascarilla.jpg" width="600" alt="Tratamiento facial LUMINUS" style="display:block;border:0;width:100%;max-width:600px;height:auto;"></a>
+          <a href="{LANDING}?utm_source=email-luminus-enero" style="text-decoration:none;"><img src="{BASE}/facial-luminus/media/email-mascarilla.jpg" width="600" alt="Tratamiento facial LUMINUS" style="display:block;border:0;width:100%;max-width:600px;height:auto;"></a>
         </td></tr>
 
         <!-- Qué incluye -->
