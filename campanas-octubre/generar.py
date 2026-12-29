@@ -1874,7 +1874,57 @@ def email_pilates_enero_gratis():
                     'Todo enero, tu primera clase de Pilates Reformer es gratis.', cuerpo, pie)
 
 
+def email_feliz_2027():
+    """Feliz año nuevo, mail conjunto de las tres marcas en estilo moderno."""
+    INK = '#2b2722'; SOFT = '#6f675e'; BEIGE = '#e9e2d6'
+    lum = LANDING + '?utm_source=email-feliz-2027'
+    pil = BASE + '/pilates-clase-gratis/?utm_source=email-feliz-2027'
+    def tarjeta(img, alt, etiqueta, titulo, texto, cta, url, color):
+        return (f'<td class="col" width="50%" valign="top" style="padding:0 7px 14px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+                f'<td style="background:#ffffff;border-radius:16px;overflow:hidden;">'
+                f'<a href="{url}"><img src="{img}" width="266" alt="{alt}" style="display:block;border:0;width:100%;height:auto;border-radius:16px 16px 0 0;"></a>'
+                f'<div style="padding:18px 18px 22px;">'
+                f'<p style="margin:0;font-family:{JAK};font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:{color};">{etiqueta}</p>'
+                f'<p style="margin:8px 0 6px;font-family:{JAK};font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-0.5px;color:{INK};">{titulo}</p>'
+                f'<p style="margin:0 0 16px;font-family:{JAK};font-size:13px;line-height:1.55;color:{SOFT};">{texto}</p>'
+                f'{_btn_linea(cta, url)}</div></td></tr></table></td>')
+    cuerpo = f"""
+        <tr><td style="padding:0;background:{INK};"><img src="{BASE}/campanas-octubre/media/feliz-2027-hero.jpg" width="600" alt="Feliz 2027 · Chakra, Espai Pilates y Espai Vital" style="display:block;border:0;width:100%;max-width:600px;height:auto;"></td></tr>
+        <tr><td class="px" align="center" style="padding:44px 50px 38px;background:#f7f5f1;">
+          <p class="h1" style="margin:0;font-family:{JAK};font-size:40px;font-weight:800;line-height:1.04;letter-spacing:-1.2px;color:{INK};">gracias por<br>este año juntos.</p>
+          <p style="margin:18px 0 0;font-family:{JAK};font-size:15px;line-height:1.7;color:{SOFT};">2026 ha sido el año en que abrimos <strong style="color:{INK};">Chakra</strong> y renovamos <strong style="color:{INK};">Espai Pilates</strong>, y lo hemos vivido con vosotros. Os deseamos un 2027 lleno de salud, calma y momentos para cuidaros.</p>
+        </td></tr>
+        {_ticker('Feliz 2027 &nbsp;✦&nbsp; Salud &nbsp;✦&nbsp; Calma &nbsp;✦&nbsp; Bienestar', INK, '#e9d8b4')}
+        <tr><td class="px" style="padding:44px 33px 10px;background:{BEIGE};">
+          <p style="margin:0 0 6px;text-align:center;font-family:{SCRIPT};font-size:42px;line-height:1;color:{INK};">Empieza el año cuidándote</p>
+          <p style="margin:0 0 24px;text-align:center;font-family:{JAK};font-size:13px;color:{SOFT};">Lo que te espera en enero</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+            {tarjeta(BASE + '/campanas-octubre/media/luminus-circulo.jpg', 'Facial LUMINUS', 'Chakra', 'LUMINUS continúa', 'Nuestro ritual facial de 75 minutos se queda en enero.', 'Reservar', lum, '#b8955a')}
+            {tarjeta(BASE + '/campanas-octubre/media/pilates-enero-cuadrado.jpg', 'Pilates Reformer', 'Espai Pilates', 'Primera clase gratis', 'Prueba el Reformer sin pagar nada durante todo enero.', 'Quiero mi clase', pil, '#4f8a76')}
+          </tr></table>
+        </td></tr>
+        <tr><td class="px" align="center" style="padding:10px 40px 46px;background:{BEIGE};">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td align="center" style="background:#ffffff;border-radius:16px;padding:24px 22px;">
+              <p style="margin:0;font-family:{JAK};font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#2f6f99;">Espai Vital</p>
+              <p style="margin:8px 0 14px;font-family:{JAK};font-size:15px;line-height:1.55;color:{INK};">Fisioterapia y estética para empezar el año sin tensiones.</p>
+              {_btn_linea('Pedir cita', WA_ESPAI_NAV)}
+            </td>
+          </tr></table>
+        </td></tr>
+        <tr><td class="px" align="center" bgcolor="{INK}" style="background:{INK};padding:42px 36px 44px;">
+          <p style="margin:0;font-family:{SCRIPT};font-size:48px;line-height:1;color:#e9d8b4;">Feliz año nuevo</p>
+          <p style="margin:14px 0 0;font-family:{JAK};font-size:13px;letter-spacing:1px;color:#d6cfc4;">El equipo de Chakra, Espai Pilates y Espai Vital ♡</p>
+        </td></tr>"""
+    pie = ('<strong style="color:#2b2722;">Chakra Wellness Center · Espai Pilates Reformer · Espai Vital</strong><br>'
+           'Clínica Espai Vital SLP · C/ Benidoleig 31, bajo · 03720 Benissa (Alicante)<br>'
+           f'Chakra <a href="{WA_LUMINUS_ENERO}" style="color:#8b8379;">633 38 81 52</a> · Espai Vital <a href="{WA_ESPAI_NAV}" style="color:#8b8379;">648 79 59 83</a> · Pilates <a href="{WA_PILATES}" style="color:#8b8379;">623 70 12 70</a><br>')
+    return _moderno('Feliz 2027 · Chakra, Espai Pilates y Espai Vital',
+                    'Gracias por este año juntos. Os deseamos un 2027 lleno de salud y calma.', cuerpo, pie)
+
+
 EMAILS = {
+    'email-feliz-2027': email_feliz_2027(),
     'email-luminus-enero': email_luminus_enero(),
     'email-pilates-ofertas-enero': email_pilates_enero_gratis(),
     'email-navidad-horario': email_navidad_horario(),
@@ -1921,6 +1971,8 @@ if __name__ == '__main__':
         BASE + '/facial-luminus/media/mascarilla-gemas.jpg': ('facial-luminus/media/mascarilla-gemas.jpg', 'image/jpeg'),
         BASE + '/campanas-octubre/media/luminus-circulo.jpg': ('campanas-octubre/media/luminus-circulo.jpg', 'image/jpeg'),
         BASE + '/campanas-octubre/media/pilates-enero-hero.jpg': ('campanas-octubre/media/pilates-enero-hero.jpg', 'image/jpeg'),
+        BASE + '/campanas-octubre/media/feliz-2027-hero.jpg': ('campanas-octubre/media/feliz-2027-hero.jpg', 'image/jpeg'),
+        BASE + '/campanas-octubre/media/pilates-enero-cuadrado.jpg': ('campanas-octubre/media/pilates-enero-cuadrado.jpg', 'image/jpeg'),
     }
     for nombre, html in EMAILS.items():
         open(os.path.join(here, nombre + '.html'), 'w').write(html)
