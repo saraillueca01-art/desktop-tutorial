@@ -1,0 +1,195 @@
+{% render 'mm-recursos' %}
+{%- comment -%}
+  Página de fuera (plantilla de contraseña) para el lanzamiento: cuenta atrás hasta la apertura,
+  «Avísame» (crea clientes suscritos) y acceso con contraseña. Mismo estilo que «MM · Lote 001».
+  El botón prohibido (MM · El botón prohibido) se coloca solo debajo del titular.
+  A la hora de abrir cambia a «Ya estamos aquí» con botón a la tienda: ese botón funciona en cuanto
+  quitas la contraseña en Tienda online → Preferencias.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign abre = s.fecha | date: '%s' | plus: 0
+  assign insta = s.instagram | default: 'https://www.instagram.com/bymoodmatcha/'
+  assign tiktok = s.tiktok | default: 'https://www.tiktok.com/@bymoodmatcha'
+  assign form_id = 'mm-lz-form-' | append: section.id
+-%}
+<div class="mm-lz{% if s.imagen != blank %} mm-lz--foto{% endif %}" id="mm-lz-{{ section.id }}" data-abre="{{ abre }}">
+  {%- if s.imagen != blank -%}
+    <div class="mm-lz__foto" aria-hidden="true">{{ s.imagen | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '100vw', widths: '800, 1200, 2000', alt: '' }}</div>
+  {%- endif -%}
+  <header class="mm-lz__top">{% render 'mm-logo' %}</header>
+
+  <main class="mm-lz__hero mm-lote__hero">
+    <div class="mm-lz__bloque" data-lz-antes>
+      {%- if s.antetitulo != blank -%}<span class="mm-lz__kicker">{{ s.antetitulo }}</span>{%- endif -%}
+      <span class="mm-lz__fecha">{{ s.fecha_texto }}</span>
+      <h1>{{ s.titulo }}</h1>
+
+      <div class="mm-lz__reloj" role="timer" aria-label="Tiempo que falta para abrir" data-lz-reloj>
+        <div><b data-u="d">--</b><span>días</span></div>
+        <div><b data-u="h">--</b><span>horas</span></div>
+        <div><b data-u="m">--</b><span>min</span></div>
+        <div><b data-u="s">--</b><span>seg</span></div>
+      </div>
+
+      {%- if s.texto != blank -%}<p class="mm-lz__lead">{{ s.texto }}</p>{%- endif -%}
+
+      {%- form 'customer', id: form_id, class: 'mm-lz__form-wrap' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="mm-lz__done" role="status">{{ s.gracias }}</p>
+        {%- else -%}
+          <input type="hidden" name="contact[tags]" value="{{ s.etiquetas | escape }}">
+          <div class="mm-lz__form">
+            <label for="{{ form_id }}-email" class="visually-hidden">Tu email</label>
+            <input id="{{ form_id }}-email" type="email" name="contact[email]" placeholder="Tu email" autocomplete="email" required>
+            <button type="submit">{{ s.boton }}</button>
+          </div>
+          {%- if form.errors -%}<p class="mm-lz__err" role="alert">Revisa el email e inténtalo otra vez.</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+      {%- if s.legal != blank -%}<p class="mm-lz__legal">{{ s.legal }}</p>{%- endif -%}
+    </div>
+
+    <div class="mm-lz__bloque" data-lz-despues hidden>
+      {%- if s.abierto_ey != blank -%}<span class="mm-lz__kicker">{{ s.abierto_ey }}</span>{%- endif -%}
+      <span class="mm-lz__fecha">{{ s.abierto_titulo }}</span>
+      <a class="mm-lz__entrar" href="{{ routes.root_url }}">{{ s.abierto_boton }}</a>
+    </div>
+  </main>
+
+  <footer class="mm-lz__foot">
+    <nav>
+      {%- if insta != blank -%}<a href="{{ insta }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+      {%- if tiktok != blank -%}<a href="{{ tiktok }}" target="_blank" rel="noopener">TikTok</a>{%- endif -%}
+    </nav>
+    <details class="mm-lz__pass">
+      <summary>Entrar con contraseña</summary>
+      {%- form 'storefront_password', class: 'mm-lz__passform' -%}
+        <label for="mm-lz-pass" class="visually-hidden">Contraseña</label>
+        <input id="mm-lz-pass" type="password" name="password" placeholder="Contraseña" autocomplete="current-password">
+        <button type="submit">Entrar</button>
+        {%- if form.errors -%}<p class="mm-lz__err" role="alert">Contraseña incorrecta.</p>{%- endif -%}
+      {%- endform -%}
+    </details>
+  </footer>
+</div>
+
+<style>
+  .mm-lz {
+    --ink: #1b2a1f; --muted: #6a756b; --deep: #1e3322; --green: #2f6b2a; --line: #e4e9df;
+    --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif; --ease: cubic-bezier(.2,.8,.2,1);
+    position: relative; isolation: isolate;
+    min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; background: #fff; color: var(--ink);
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+    font-family: var(--mm-logo-font); font-weight: 300; font-size: 16px; line-height: 1.55;
+  }
+  .mm-lz .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mm-lz :focus-visible { outline: 1.5px solid var(--deep); outline-offset: 4px; }
+  .mm-lz__foto { position: absolute; inset: 0; z-index: -1; }
+  .mm-lz__foto img { width: 100%; height: 100%; object-fit: cover; }
+  .mm-lz--foto .mm-lz__foto::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / {{ s.velo | divided_by: 100.0 }}); }
+  .mm-lz__top { display: flex; justify-content: center; padding-block: clamp(18px, 4vh, 36px) 0; }
+  .mm-lz__top .mm-logo { color: var(--deep); font-size: 1.15rem; }
+  .mm-lz__hero { display: grid; place-items: center; text-align: center; padding-block: clamp(16px, 4vh, 40px); }
+  .mm-lz__bloque { display: grid; justify-items: center; gap: clamp(10px, 2vh, 18px); width: 100%; max-width: 620px;
+    opacity: 0; transform: translateY(10px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .mm-lz.is-in .mm-lz__bloque { opacity: 1; transform: none; }
+  .mm-lz__bloque[hidden] { display: none; }
+  .mm-lz__kicker { font-size: 0.72rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--muted); }
+  .mm-lz__fecha { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(3.2rem, min(13vw, 13vh), 7.5rem); line-height: 0.9; color: var(--deep); letter-spacing: -0.02em; }
+  .mm-lz h1 { margin: 0; font-family: var(--mm-logo-font); font-weight: 300; font-size: clamp(1.25rem, min(3vw, 3.6vh), 1.9rem); line-height: 1.25; letter-spacing: 0; text-wrap: balance; color: var(--ink); }
+  .mm-lz__reloj { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(6px, 1.6vw, 12px); width: 100%; max-width: 460px; margin-block: 4px; }
+  .mm-lz__reloj div { display: grid; gap: 2px; padding: clamp(10px, 2vh, 16px) 4px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .mm-lz__reloj b { font-weight: 300; font-size: clamp(1.9rem, min(7vw, 6vh), 2.8rem); line-height: 1; color: var(--deep); font-variant-numeric: tabular-nums; }
+  .mm-lz__reloj span { font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+  .mm-lz__lead { margin: 0; color: var(--muted); max-width: 42ch; }
+  .mm-lz__form-wrap { width: 100%; max-width: 460px; margin: 0; }
+  .mm-lz__form { display: flex; gap: 6px; padding: 5px; width: 100%; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(30 51 34 / 0.22); }
+  .mm-lz__form input { flex: 1; min-width: 0; border: 0; background: none; padding: 11px 18px; font: inherit; font-size: 1rem; color: var(--ink); box-shadow: none; }
+  .mm-lz__form input:focus { outline: none; }
+  .mm-lz__form button, .mm-lz__passform button, .mm-lz__entrar { border: 0; border-radius: 999px; padding: 11px 22px; background: var(--deep); color: #fff; cursor: pointer; font: inherit; font-size: 0.95rem; white-space: nowrap; text-decoration: none; transition: transform 0.3s; }
+  .mm-lz__form button:hover, .mm-lz__entrar:hover { transform: translateY(-1px); }
+  .mm-lz__entrar { padding: 14px 30px; font-size: 1rem; margin-top: 8px; }
+  .mm-lz__legal { margin: 0; font-size: 0.75rem; color: var(--muted); }
+  .mm-lz__done { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--green); }
+  .mm-lz__err { margin: 6px 0 0; font-size: 0.85rem; color: #a33; }
+  .mm-lz__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-block: 0 clamp(14px, 3vh, 24px); font-size: 0.82rem; color: var(--muted); }
+  .mm-lz__foot nav { display: flex; gap: 18px; }
+  .mm-lz__foot a { color: var(--deep); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .mm-lz__pass { position: relative; }
+  .mm-lz__pass summary { cursor: pointer; list-style: none; padding: 0; }
+  .mm-lz__pass summary::-webkit-details-marker { display: none; }
+  .mm-lz__passform { position: absolute; right: 0; bottom: calc(100% + 8px); display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; background: #fff; border-radius: 22px; box-shadow: 0 10px 30px -14px rgb(15 36 20 / 0.45), inset 0 0 0 1px var(--line); width: max-content; max-width: calc(100vw - 32px); }
+  .mm-lz__passform input { width: 160px; border: 0; padding: 6px 12px; font: inherit; font-size: 0.9rem; background: none; box-shadow: none; }
+  .mm-lz__passform input:focus { outline: none; }
+  .mm-lz__passform button { padding: 6px 14px; font-size: 0.85rem; }
+  @media (max-width: 560px) {
+    .mm-lz__form { flex-wrap: wrap; border-radius: 22px; }
+    .mm-lz__form input { padding: 10px 14px; }
+    .mm-lz__form button { flex: 1 1 100%; padding: 10px; }
+    .mm-lz__lead { font-size: 0.92rem; }
+    .mm-lz__foot { justify-content: center; }
+    .mm-lz__passform { right: auto; left: 50%; transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mm-lz__bloque { transition: none; } }
+</style>
+
+<script>
+  (() => {
+    const el = document.getElementById('mm-lz-{{ section.id }}');
+    if (!el) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+    if (el.querySelector('.mm-lz__passform .mm-lz__err')) el.querySelector('.mm-lz__pass').open = true;
+    const abre = parseInt(el.dataset.abre, 10) * 1000;
+    const reloj = el.querySelector('[data-lz-reloj]');
+    const antes = el.querySelector('[data-lz-antes]');
+    const despues = el.querySelector('[data-lz-despues]');
+    const dos = n => String(n).padStart(2, '0');
+    let t;
+    function pinta() {
+      const falta = Math.max(0, abre - Date.now());
+      const seg = Math.floor(falta / 1000);
+      reloj.querySelector('[data-u="d"]').textContent = dos(Math.floor(seg / 86400));
+      reloj.querySelector('[data-u="h"]').textContent = dos(Math.floor(seg % 86400 / 3600));
+      reloj.querySelector('[data-u="m"]').textContent = dos(Math.floor(seg % 3600 / 60));
+      reloj.querySelector('[data-u="s"]').textContent = dos(seg % 60);
+      if (falta <= 0) {
+        clearInterval(t);
+        antes.hidden = true; despues.hidden = false;
+        const boton = document.querySelector('.mms-trigger');
+        if (boton) boton.hidden = true;
+      }
+    }
+    if (!isNaN(abre)) { pinta(); t = setInterval(pinta, 1000); }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "MM · Lanzamiento",
+  "tag": "section",
+  "class": "mm-lz-seccion",
+  "settings": [
+    { "type": "text", "id": "fecha", "label": "Día y hora de apertura", "default": "2027-01-15T18:00:00+01:00", "info": "Formato: 2027-01-15T18:00:00+01:00 (hora de Madrid). Cambia solo el día o la hora." },
+    { "type": "text", "id": "antetitulo", "label": "Encima de la fecha", "default": "Lote 001 · Lanzamiento" },
+    { "type": "text", "id": "fecha_texto", "label": "Fecha grande", "default": "15 de enero" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Abrimos la tienda a las 18:00 h." },
+    { "type": "text", "id": "texto", "label": "Texto", "default": "Matcha Uji de primera cosecha, grado ceremonial. Déjanos tu email y te avisamos en cuanto abramos." },
+    { "type": "image_picker", "id": "imagen", "label": "Foto de fondo (opcional)", "info": "Vacío: fondo blanco, como la página del lote." },
+    { "type": "range", "id": "velo", "label": "Velo blanco sobre la foto", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 70 },
+    { "type": "header", "content": "Avísame" },
+    { "type": "text", "id": "boton", "label": "Botón", "default": "Avísame" },
+    { "type": "text", "id": "gracias", "label": "Mensaje al apuntarse", "default": "¡Hecho! Te avisamos el 15 en cuanto abramos." },
+    { "type": "text", "id": "legal", "label": "Texto legal", "default": "Solo te escribiremos para contarte novedades. Puedes darte de baja cuando quieras." },
+    { "type": "text", "id": "etiquetas", "label": "Etiquetas del cliente", "default": "lista-espera, lote-001, lanzamiento" },
+    { "type": "header", "content": "A la hora de abrir" },
+    { "type": "text", "id": "abierto_ey", "label": "Encima del titular", "default": "Lote 001" },
+    { "type": "text", "id": "abierto_titulo", "label": "Titular", "default": "Ya estamos aquí." },
+    { "type": "text", "id": "abierto_boton", "label": "Botón", "default": "Entrar en la tienda", "info": "Lleva a la tienda. Funciona en cuanto quitas la contraseña en Tienda online → Preferencias." },
+    { "type": "header", "content": "Redes" },
+    { "type": "text", "id": "instagram", "label": "Instagram", "info": "Vacío: @bymoodmatcha." },
+    { "type": "text", "id": "tiktok", "label": "TikTok", "info": "Vacío: @bymoodmatcha." }
+  ],
+  "presets": [{ "name": "MM · Lanzamiento", "category": "Mood Matcha" }]
+}
+{% endschema %}
