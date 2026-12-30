@@ -17,7 +17,13 @@
   {%- if s.imagen != blank -%}
     <div class="mm-lz__foto" aria-hidden="true">{{ s.imagen | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '100vw', widths: '800, 1200, 2000', alt: '' }}</div>
   {%- endif -%}
-  <header class="mm-lz__top">{% render 'mm-logo' %}</header>
+  <header class="mm-lz__top">
+    {%- if s.logo != blank -%}
+      {{ s.logo | image_url: width: 600 | image_tag: class: 'mm-lz__logo', alt: 'Mood Matcha', loading: 'eager' }}
+    {%- else -%}
+      <img class="mm-lz__logo" src="{{ 'mm-logo-verde.png' | asset_url }}" alt="Mood Matcha" width="377" height="187">
+    {%- endif -%}
+  </header>
 
   <main class="mm-lz__hero mm-lote__hero">
     <div class="mm-lz__bloque" data-lz-antes>
@@ -91,7 +97,7 @@
   .mm-lz__foto img { width: 100%; height: 100%; object-fit: cover; }
   .mm-lz--foto .mm-lz__foto::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / {{ s.velo | divided_by: 100.0 }}); }
   .mm-lz__top { display: flex; justify-content: center; padding-block: clamp(18px, 4vh, 36px) 0; }
-  .mm-lz__top .mm-logo { color: var(--deep); font-size: 1.15rem; }
+  .mm-lz__logo { display: block; height: clamp(44px, 7vh, 64px); width: auto; }
   .mm-lz__hero { display: grid; place-items: center; text-align: center; padding-block: clamp(16px, 4vh, 40px); }
   .mm-lz__bloque { display: grid; justify-items: center; gap: clamp(10px, 2vh, 18px); width: 100%; max-width: 620px;
     opacity: 0; transform: translateY(10px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -173,6 +179,7 @@
   "class": "mm-lz-seccion",
   "settings": [
     { "type": "text", "id": "fecha", "label": "Día y hora de apertura", "default": "2027-01-15T18:00:00+01:00", "info": "Formato: 2027-01-15T18:00:00+01:00 (hora de Madrid). Cambia solo el día o la hora." },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Vacío: el logo de Mood Matcha en verde (dos líneas)." },
     { "type": "text", "id": "antetitulo", "label": "Encima de la fecha", "default": "Lote 001 · Lanzamiento" },
     { "type": "text", "id": "fecha_texto", "label": "Fecha grande", "default": "15 de enero" },
     { "type": "text", "id": "titulo", "label": "Titular", "default": "Abrimos la tienda a las 18:00 h." },
