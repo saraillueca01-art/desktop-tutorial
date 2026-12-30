@@ -20,7 +20,7 @@
 .dg-wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .dg-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dg-verde);font-weight:400}
 .dg-oo{display:inline-block;height:.72em;width:auto;vertical-align:-.02em;margin:0 .02em}
-.dg-oo path{fill:none;stroke:currentColor;stroke-width:1.6}
+.dg-oo path{fill:currentColor;stroke:none}
 .dg-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;text-decoration:none;font-size:16px;font-weight:400;line-height:1.2}
 .dg-btn--claro{background:#fff;color:var(--dg-hoja)}
 .dg-btn--verde{background:var(--dg-hoja);color:#fff}
