@@ -18,7 +18,7 @@
           assign mood = ''
           for t in destacado.tags
             assign tl = t | downcase
-            if tl == 'good' or tl == 'chill' or tl == 'focus' or tl == 'monday' or tl == 'social' or tl == 'slow'
+            if tl == 'good' or tl == 'chill' or tl == 'focus' or tl == 'monday' or tl == 'social' or tl == 'slow' or tl == 'relax' or tl == 'sport'
               assign mood = tl
               break
             endif
@@ -41,7 +41,7 @@
         <button type="button" data-f="todo" aria-pressed="true" style="--c:var(--dg-hoja)"><i></i>Todo</button>
         <button type="button" data-f="receta" aria-pressed="false" style="--c:var(--dg-pistacho)"><i></i>Recetas</button>
         <button type="button" data-f="guía" aria-pressed="false" style="--c:var(--dg-menta)"><i></i>Guías</button>
-        {%- assign ms = 'good,chill,focus,monday,social,slow' | split: ',' -%}
+        {%- assign ms = 'focus,relax,sport,social' | split: ',' -%}
         {%- for m in ms -%}{%- capture c -%}{% render 'dg-color', mood: m %}{%- endcapture -%}<button type="button" data-f="{{ m }}" aria-pressed="false" style="--c:{{ c | strip }}"><i></i>{{ m | capitalize }}</button>{%- endfor -%}
       </div>
       <div class="dg-rejilla">

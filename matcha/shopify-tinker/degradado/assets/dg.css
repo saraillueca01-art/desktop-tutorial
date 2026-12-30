@@ -305,3 +305,7 @@
   .dg-rejilla,.dg-comentarios,.dg-valores__fila{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.dg *,.dg *::before,.dg *::after{animation:none!important;transition:none!important}}
+
+/* 4 moods (Focus, Relax, Sport, Social): 4 en fila en ordenador y 2 × 2 en móvil */
+.dg-orbes:has(> .dg-orbe:nth-child(4):last-child){grid-template-columns:repeat(4,1fr);max-width:860px;margin-inline:auto;gap:28px}
+@media (max-width:900px){.dg-orbes:has(> .dg-orbe:nth-child(4):last-child){grid-template-columns:repeat(2,1fr);max-width:420px;gap:18px;row-gap:22px}}

@@ -10,7 +10,7 @@
     {%- if request.design_mode and section.settings.recordatorio -%}
       <div class="dg-aviso-editor" role="note">
         <b>PENDIENTE: los emails con el código todavía no se envían.</b>
-        <span>1) Crear en Descuentos un código por mood. 2) En Marketing → Automatizaciones, crear la bienvenida a suscriptores con una condición por etiqueta (mood-good, mood-chill, mood-focus, mood-monday, mood-social, mood-slow) y su email. 3) Que cada email reciba un solo código. Este aviso solo lo ves tú en el editor; quítalo en los ajustes de la sección cuando esté hecho.</span>
+        <span>1) Crear en Descuentos un código por mood. 2) En Marketing → Automatizaciones, crear la bienvenida a suscriptores con una condición por etiqueta (mood-focus, mood-relax, mood-sport, mood-social) y su email. 3) Que cada email reciba un solo código. Este aviso solo lo ves tú en el editor; quítalo en los ajustes de la sección cuando esté hecho.</span>
       </div>
     {%- endif -%}
     <div class="dg-cab">
@@ -92,12 +92,10 @@
   "presets": [{
     "name": "DG · Elige tu mood", "category": "Mood Matcha Degradado",
     "blocks": [
-      { "type": "premio", "settings": { "mood": "Good", "frase": "Para los días que ya vienen bonitos.", "premio": "−10 %" } },
-      { "type": "premio", "settings": { "mood": "Chill", "frase": "Para bajar revoluciones sin prisa.", "premio": "Envío gratis" } },
-      { "type": "premio", "settings": { "mood": "Focus", "frase": "Para cuando necesitas cabeza clara.", "premio": "−10 %" } },
-      { "type": "premio", "settings": { "mood": "Monday", "frase": "Para empezar la semana con otra cara.", "premio": "−12 %" } },
-      { "type": "premio", "settings": { "mood": "Social", "frase": "Para compartir con tu gente.", "premio": "−15 % en 2 latas" } },
-      { "type": "premio", "settings": { "mood": "Slow", "frase": "Para los ratos lentos y tuyos.", "premio": "−10 %" } }
+      { "type": "premio", "settings": { "mood": "Focus", "frase": "Para tus días de mil cosas.", "premio": "−10 %" } },
+      { "type": "premio", "settings": { "mood": "Relax", "frase": "Para bajar revoluciones sin prisa.", "premio": "Envío gratis" } },
+      { "type": "premio", "settings": { "mood": "Sport", "frase": "Para antes o después de moverte.", "premio": "−12 %" } },
+      { "type": "premio", "settings": { "mood": "Social", "frase": "Para compartir con tu gente.", "premio": "−15 % en 2 latas" } }
     ]
   }]
 }

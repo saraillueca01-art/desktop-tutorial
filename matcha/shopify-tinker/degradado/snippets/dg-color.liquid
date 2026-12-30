@@ -1,5 +1,5 @@
 {%- comment -%}
-  Devuelve el color de un mood por su nombre (good, chill, focus, monday, social, slow).
+  Devuelve el color de un mood por su nombre (focus, relax, sport, social y los antiguos good, chill, monday, slow).
   Uso: {%- capture c -%}{% render 'dg-color', mood: 'focus' %}{%- endcapture -%}
 {%- endcomment -%}
 {%- liquid
@@ -7,7 +7,7 @@
   case m
     when 'good'
       echo '#f4e278'
-    when 'chill'
+    when 'chill' or 'relax'
       echo '#89b3d8'
     when 'focus'
       echo '#72927f'
@@ -17,6 +17,8 @@
       echo '#edab57'
     when 'slow'
       echo '#beadd4'
+    when 'sport'
+      echo '#8fd0bf'
     else
       echo '#c9e2af'
   endcase

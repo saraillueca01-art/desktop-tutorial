@@ -4,7 +4,7 @@
   assign tipo = ''
   for t in article.tags
     assign tl = t | downcase
-    if tl == 'good' or tl == 'chill' or tl == 'focus' or tl == 'monday' or tl == 'social' or tl == 'slow'
+    if tl == 'good' or tl == 'chill' or tl == 'focus' or tl == 'monday' or tl == 'social' or tl == 'slow' or tl == 'relax' or tl == 'sport'
       if mood == ''
         assign mood = tl
       endif

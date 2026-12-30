@@ -1,7 +1,7 @@
 /* Mood Matcha · Degradado. Comportamiento de las secciones dg-*. */
 (() => {
   if (window.__dg) return; window.__dg = true;
-  const COLORES = { good:'#f4e278', chill:'#89b3d8', focus:'#72927f', monday:'#d8d8c8', social:'#edab57', slow:'#beadd4' };
+  const COLORES = { good:'#f4e278', chill:'#89b3d8', focus:'#72927f', monday:'#d8d8c8', social:'#edab57', slow:'#beadd4', relax:'#89b3d8', sport:'#8fd0bf' };
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const guarda = { get(k){ try { return localStorage.getItem(k) } catch(e){ return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch(e){} } };
   const dinero = (c, f) => { const v = (c/100).toFixed(2).replace('.', ','); return f ? f.replace(/\{\{\s*\w+\s*\}\}/, v) : v + ' €'; };

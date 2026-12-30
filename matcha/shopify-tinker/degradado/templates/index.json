@@ -3,7 +3,8 @@
     "portada": {
       "type": "dg-portada",
       "settings": {
-        "producto": "matcha-uji"
+        "producto": "matcha-uji",
+        "palabras": "focus, relax, sport, social"
       }
     },
     "cinta": {
@@ -56,15 +57,15 @@
         "b1": {
           "type": "premio",
           "settings": {
-            "mood": "Good",
-            "frase": "Para los días que ya vienen bonitos.",
+            "mood": "Focus",
+            "frase": "Para tus días de mil cosas.",
             "premio": "−10 %"
           }
         },
         "b2": {
           "type": "premio",
           "settings": {
-            "mood": "Chill",
+            "mood": "Relax",
             "frase": "Para bajar revoluciones sin prisa.",
             "premio": "Envío gratis"
           }
@@ -72,33 +73,17 @@
         "b3": {
           "type": "premio",
           "settings": {
-            "mood": "Focus",
-            "frase": "Para cuando necesitas cabeza clara.",
-            "premio": "−10 %"
+            "mood": "Sport",
+            "frase": "Para antes o después de moverte.",
+            "premio": "−12 %"
           }
         },
         "b4": {
           "type": "premio",
           "settings": {
-            "mood": "Monday",
-            "frase": "Para empezar la semana con otra cara.",
-            "premio": "−12 %"
-          }
-        },
-        "b5": {
-          "type": "premio",
-          "settings": {
             "mood": "Social",
             "frase": "Para compartir con tu gente.",
             "premio": "−15 % en 2 latas"
-          }
-        },
-        "b6": {
-          "type": "premio",
-          "settings": {
-            "mood": "Slow",
-            "frase": "Para los ratos lentos y tuyos.",
-            "premio": "−10 %"
           }
         }
       },
@@ -106,9 +91,7 @@
         "b1",
         "b2",
         "b3",
-        "b4",
-        "b5",
-        "b6"
+        "b4"
       ]
     },
     "compra": {
@@ -160,48 +143,32 @@
           "type": "mood",
           "settings": {
             "mood": "Focus",
-            "receta": "Solo con agua",
-            "texto": "2 g de matcha y 70 ml de agua a 80 °C. Bate en zigzag quince segundos y bébelo tranquilo."
+            "receta": "Iced matcha latte",
+            "texto": "3 g de matcha batido con un poco de agua, hielo y 200 ml de leche bien fría."
           }
         },
         "b2": {
           "type": "mood",
           "settings": {
-            "mood": "Good",
-            "receta": "Matcha affogato",
-            "texto": "Una bola de helado de vainilla y el matcha recién batido por encima."
+            "mood": "Relax",
+            "receta": "Matcha latte caliente",
+            "texto": "3 g de matcha batido con un poco de agua y 200 ml de leche caliente."
           }
         },
         "b3": {
           "type": "mood",
           "settings": {
-            "mood": "Chill",
-            "receta": "Latte frío de avena",
-            "texto": "Bate 2 g con un poco de agua y viértelo sobre hielo y 200 ml de bebida de avena."
+            "mood": "Sport",
+            "receta": "Con agua de coco",
+            "texto": "3 g de matcha batido, agua de coco bien fría y mucho hielo."
           }
         },
         "b4": {
           "type": "mood",
           "settings": {
-            "mood": "Monday",
-            "receta": "Con hielo y tónica",
-            "texto": "Hielo, 150 ml de tónica y el matcha batido en agua fría por encima."
-          }
-        },
-        "b5": {
-          "type": "mood",
-          "settings": {
             "mood": "Social",
-            "receta": "Matcha lemonade",
-            "texto": "Limón, agua con gas y matcha. Para compartir en la terraza."
-          }
-        },
-        "b6": {
-          "type": "mood",
-          "settings": {
-            "mood": "Slow",
-            "receta": "Latte templado de avena",
-            "texto": "Bate 2 g con un poco de agua y añade 200 ml de bebida de avena espumada."
+            "receta": "Strawberry matcha latte",
+            "texto": "Fresas machacadas en el fondo, 200 ml de leche y 3 g de matcha batido por encima."
           }
         }
       },
@@ -209,9 +176,7 @@
         "b1",
         "b2",
         "b3",
-        "b4",
-        "b5",
-        "b6"
+        "b4"
       ]
     },
     "sellos": {
@@ -270,7 +235,7 @@
           "type": "paso",
           "settings": {
             "dibujo": "bascula",
-            "dato": "2 g",
+            "dato": "3 g",
             "titulo": "Pesa y tamiza",
             "texto": "En el cuenco, sin grumos."
           }
@@ -299,7 +264,7 @@
             "dibujo": "taza",
             "dato": "Tu mood",
             "titulo": "Disfrútalo",
-            "texto": "Solo, con leche, con hielo o con tónica."
+            "texto": "Con leche fría o caliente, con agua de coco o con fresas."
           }
         }
       },
@@ -329,8 +294,8 @@
         "pregunta_1": {
           "type": "pregunta",
           "settings": {
-            "pregunta": "¿Cuántas tazas salen de una lata?",
-            "respuesta": "<p>Unas 15 tazas, usando 2 g (una cucharadita de bambú) por taza.</p>"
+            "pregunta": "¿Cuántas bebidas salen de una lata?",
+            "respuesta": "<p>Unas 10, usando 3 g de matcha en cada una.</p>"
           }
         },
         "pregunta_2": {

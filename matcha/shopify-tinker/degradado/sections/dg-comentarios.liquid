@@ -4,7 +4,7 @@
     {%- if section.settings.antetitulo != blank -%}<p class="dg-eyebrow">{{ section.settings.antetitulo }}</p>{%- endif -%}
     <h2 class="dg-titulo-sec">{{ section.settings.titulo }} <em>{{ section.settings.titulo_cursiva }}</em></h2>
     <div class="dg-comentarios">
-      {%- assign cols = 'good,chill,social,slow,focus,monday' | split: ',' -%}
+      {%- assign cols = 'focus,relax,sport,social' | split: ',' -%}
       {%- for block in section.blocks -%}
         {%- assign i = forloop.index0 | modulo: 6 -%}
         {%- capture c -%}{% render 'dg-color', mood: cols[i] %}{%- endcapture -%}
