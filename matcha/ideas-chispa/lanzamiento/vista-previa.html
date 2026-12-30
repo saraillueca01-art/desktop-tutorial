@@ -1,0 +1,111 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mood Matcha · Lanzamiento</title></head><body style="margin:0"><link rel="stylesheet" href="dg.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Caveat:wght@500&display=swap">
+<script src="dg.js" defer></script>
+
+<div class="dg dg-lz" id="dg-lz-demo" data-dg-lz data-abre="1800032400" role="dialog" aria-modal="true" aria-labelledby="dg-lz-t-demo">
+  <div class="dg-lz__fondo" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="mm-ceremonia.jpg">
+        <source src="mm-ceremonia.webm" type="video/webm">
+        <source src="mm-ceremonia.mp4" type="video/mp4">
+      </video></div>
+  <div class="dg-lz__velo" aria-hidden="true"></div>
+
+  <div class="dg-lz__caja">
+    <div class="dg-lz__logo">M<svg class="dg-oo" viewBox="0 0 38 22" aria-hidden="true" focusable="false"><path d="M19 5A10 10 0 1 0 19 17A10 10 0 1 0 19 5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>DMATCHA</div>
+
+    <div class="dg-lz__centro" data-dg-lz-antes><p class="dg-lz__ey">Lote 001 · Lanzamiento</p><h1 id="dg-lz-t-demo">Abrimos el <em>15 de enero.</em></h1>
+
+      <div class="dg-lz__reloj" role="timer" aria-live="off" data-dg-lz-reloj>
+        <div><b data-u="d">--</b><span>días</span></div>
+        <div><b data-u="h">--</b><span>horas</span></div>
+        <div><b data-u="m">--</b><span>min</span></div>
+        <div><b data-u="s">--</b><span>seg</span></div>
+      </div><p class="dg-lz__hora">a las 18:00 h</p><p class="dg-lz__txt">Matcha Uji de primera cosecha, grado ceremonial. Una lata para todos tus moods.</p><form method="post" class="dg-lz__form" onsubmit="event.preventDefault();location.search='?ok=1'"><input type="hidden" name="contact[tags]" value="newsletter, lanzamiento">
+            <input type="hidden" name="contact[accepts_marketing]" value="true">
+            <div class="dg-form">
+              <label for="dg-lz-demo-email" class="dg-vh">Tu email</label>
+              <input id="dg-lz-demo-email" type="email" name="contact[email]" placeholder="tu@email.com" autocomplete="email" required>
+              <button type="submit" class="dg-btn dg-btn--verde">Avísame</button>
+            </div><p class="dg-lz__legal">Te apuntas a las novedades de Mood Matcha. Puedes darte de baja cuando quieras.</p></form></div>
+
+    <div class="dg-lz__centro" data-dg-lz-despues hidden>
+      <p class="dg-lz__ey">Lote 001</p>
+      <h1>Ya estamos <em>aquí.</em></h1>
+      <button type="button" class="dg-btn dg-btn--claro dg-lz__entrar" data-dg-lz-entrar>Entrar en la tienda</button>
+    </div>
+
+    <p class="dg-lz__pie"><a href="https://www.instagram.com/bymoodmatcha/" target="_blank" rel="noopener">Síguenos en Instagram</a></p>
+  </div>
+</div>
+
+<style>
+  html.dg-lz-on, html.dg-lz-on body{overflow:hidden!important;height:100%}
+  .dg-lz{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:0;color:#fff;overflow:auto;
+    background:#21402a;transition:opacity .9s ease, visibility .9s}
+  .dg-lz.is-fuera{opacity:0;visibility:hidden;pointer-events:none}
+  .dg-lz__fondo,.dg-lz__fondo video,.dg-lz__fondo img,.dg-lz__velo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .dg-lz__velo{background:
+    linear-gradient(180deg,rgba(20,40,25,.45),rgba(20,40,25,.2) 40%,rgba(20,40,25,.7)),
+    var(--dg-etiqueta);background-blend-mode:normal,soft-light;opacity:.92}
+  .dg-lz__caja{position:relative;z-index:1;min-height:100%;width:100%;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:24px;
+    padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));text-align:center}
+  .dg-lz__logo{font:400 15px/1 var(--dg-sans);letter-spacing:.32em;color:#fff}
+  .dg-lz__logo .dg-oo{height:.8em}
+  .dg-lz__centro{align-self:center;display:grid;justify-items:center;gap:20px;max-width:640px;width:100%}
+  .dg-lz__centro[hidden]{display:none}
+  .dg-lz__ey{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#fff;opacity:.9}
+  .dg-lz h1{font-size:clamp(46px,9vw,104px);color:#fff}
+  .dg-lz h1 em{background:linear-gradient(100deg,#fff 10%,var(--dg-pistacho) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  .dg-lz__reloj{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,16px);width:100%;max-width:520px;margin-top:6px}
+  .dg-lz__reloj div{border-radius:22px;padding:clamp(14px,3vw,22px) 6px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.28);display:grid;gap:4px}
+  .dg-lz__reloj b{font:300 clamp(34px,7vw,58px)/1 var(--dg-sans);font-variant-numeric:tabular-nums;color:#fff}
+  .dg-lz__reloj span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+  .dg-lz__hora{font-family:var(--dg-serif);font-style:italic;font-size:22px}
+  .dg-lz__txt{max-width:440px;opacity:.92}
+  .dg-lz__form{width:100%;max-width:460px}
+  .dg-lz .dg-form{box-shadow:0 10px 40px rgba(0,0,0,.18)}
+  .dg-lz__legal{margin-top:10px;font-size:12px;opacity:.8}
+  .dg-lz__ok{border-radius:99px;padding:14px 22px;background:var(--dg-etiqueta);color:var(--dg-hoja);font-weight:400}
+  .dg-lz__pie{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .dg-lz__pie a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+  .dg-lz__entrar{margin-top:8px}
+  @media (prefers-reduced-motion: reduce){ .dg-lz__fondo video{display:none} .dg-lz{transition:none} }
+</style>
+
+<script>
+  (function () {
+    var el = document.getElementById('dg-lz-demo');
+    if (!el) return;
+    var editor = false;
+    var abre = parseInt(el.dataset.abre, 10) * 1000;
+    var html = document.documentElement;
+    var reloj = el.querySelector('[data-dg-lz-reloj]');
+    var antes = el.querySelector('[data-dg-lz-antes]');
+    var despues = el.querySelector('[data-dg-lz-despues]');
+    function quitar() {
+      el.classList.add('is-fuera');
+      html.classList.remove('dg-lz-on');
+      setTimeout(function () { el.remove(); }, 1000);
+    }
+    if (!editor && Date.now() >= abre) { quitar(); return; }
+    if (!editor) html.classList.add('dg-lz-on');
+    else { el.style.position = 'relative'; el.style.minHeight = '100vh'; }
+    function dos(n) { return (n < 10 ? '0' : '') + n; }
+    var t;
+    function pinta() {
+      var falta = Math.max(0, abre - Date.now());
+      var seg = Math.floor(falta / 1000);
+      reloj.querySelector('[data-u="d"]').textContent = dos(Math.floor(seg / 86400));
+      reloj.querySelector('[data-u="h"]').textContent = dos(Math.floor(seg % 86400 / 3600));
+      reloj.querySelector('[data-u="m"]').textContent = dos(Math.floor(seg % 3600 / 60));
+      reloj.querySelector('[data-u="s"]').textContent = dos(seg % 60);
+      if (falta <= 0 && !editor) {
+        clearInterval(t);
+        antes.hidden = true; despues.hidden = false;
+      }
+    }
+    pinta(); t = setInterval(pinta, 1000);
+    el.querySelector('[data-dg-lz-entrar]').addEventListener('click', function () { quitar(); });
+  })();
+</script><div style="font:16px system-ui;padding:40px"><h1>Tienda (debajo)</h1><p>Aquí está la portada de la tienda abierta.</p></div></body></html>
