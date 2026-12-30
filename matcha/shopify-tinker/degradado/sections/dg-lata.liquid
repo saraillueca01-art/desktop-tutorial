@@ -1,0 +1,68 @@
+{% render 'dg-recursos' %}
+{%- comment -%}
+  La reacción de la comunidad al diseño de la lata: la foto que enseñamos en el canal de Instagram
+  y los mensajes con sus reacciones.
+{%- endcomment -%}
+<section class="dg dg-lata dg-sin-arriba">
+  <div class="dg-wrap">
+    <figure class="dg-lata__foto">
+      {%- if section.settings.imagen != blank -%}
+        {{ section.settings.imagen | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 900px) 90vw, 420px', widths: '450, 900', alt: section.settings.alt }}
+      {%- else -%}
+        <div class="dg-lata__vacio">{% render 'dg-oo' %}</div>
+      {%- endif -%}
+    </figure>
+    <div class="dg-lata__txt">
+      {%- if section.settings.antetitulo != blank -%}<p class="dg-eyebrow">{{ section.settings.antetitulo }}</p>{%- endif -%}
+      <h2 style="font-size:clamp(32px,4vw,52px);margin-top:10px">{{ section.settings.titulo }} <em>{{ section.settings.titulo_cursiva }}</em></h2>
+      {%- if section.settings.texto != blank -%}<p class="dg-lata__lead">{{ section.settings.texto }}</p>{%- endif -%}
+      <div class="dg-canal">
+        <div class="dg-canal__cab">
+          <span class="dg-canal__avatar">{% render 'dg-oo' %}</span>
+          <div><b>{{ section.settings.canal }}</b><small>{{ section.settings.cuenta }}{% if section.settings.miembros != blank %} · {{ section.settings.miembros }}{% endif %}</small></div>
+        </div>
+        {%- for block in section.blocks -%}
+          <div class="dg-canal__msg" {{ block.shopify_attributes }}>
+            <p>{{ block.settings.texto }}</p>
+            {%- if block.settings.reacciones != blank -%}
+              <div class="dg-canal__reac">
+                {%- assign rs = block.settings.reacciones | split: ',' -%}
+                {%- for r in rs -%}<span>{{ r | strip }}</span>{%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+        {%- if section.settings.vistos != blank -%}<small class="dg-canal__vistos">{{ section.settings.vistos }}</small>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DG · La lata y la comunidad",
+  "tag": "div",
+  "class": "dg-section",
+  "settings": [
+    { "type": "image_picker", "id": "imagen", "label": "Foto de la lata" },
+    { "type": "text", "id": "alt", "label": "Texto alternativo de la foto", "default": "La lata de Mood Matcha en la mano" },
+    { "type": "text", "id": "antetitulo", "label": "Antetítulo", "default": "Antes que nadie" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Así reaccionasteis" },
+    { "type": "text", "id": "titulo_cursiva", "label": "Titular en cursiva", "default": "a la lata" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "La primera persona en ver el diseño de la lata fue nuestra comunidad. La enseñamos en el canal de Instagram y esto es lo que pasó." },
+    { "type": "header", "content": "Canal" },
+    { "type": "text", "id": "canal", "label": "Nombre del canal", "default": "¿Cuál es tu mood de hoy?" },
+    { "type": "text", "id": "cuenta", "label": "Cuenta", "default": "bymoodmatcha" },
+    { "type": "text", "id": "miembros", "label": "Miembros", "default": "152 miembros" },
+    { "type": "text", "id": "vistos", "label": "Abajo del todo", "default": "Visto por 72" }
+  ],
+  "blocks": [
+    { "type": "mensaje", "name": "Mensaje", "limit": 8,
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Mensaje", "default": "Que os parece??" },
+        { "type": "text", "id": "reacciones", "label": "Reacciones", "info": "Separadas por comas. Ej.: ❤️ 12, 💗 6, 😮 2", "default": "❤️ 9, 🥰 3, 😍 2" }
+      ] }
+  ],
+  "presets": [{ "name": "DG · La lata y la comunidad", "category": "Mood Matcha Degradado" }]
+}
+{% endschema %}

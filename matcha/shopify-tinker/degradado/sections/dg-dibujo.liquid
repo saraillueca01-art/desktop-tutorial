@@ -1,12 +1,20 @@
 {% render 'dg-recursos' %}
 <section class="dg dg-dibujo dg-sin-arriba">
   <div class="dg-wrap">
-    <figure class="dg-polaroid">
-      <div class="dg-polaroid__hueco">
-        {%- if section.settings.imagen != blank -%}{{ section.settings.imagen | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '300px', widths: '350, 700' }}{%- else -%}{% render 'dg-oo' %}{%- endif -%}
-      </div>
-      {%- if section.settings.pie != blank -%}<figcaption>{{ section.settings.pie }}</figcaption>{%- endif -%}
-    </figure>
+    <div class="dg-polaroids">
+      <figure class="dg-polaroid">
+        <div class="dg-polaroid__hueco">
+          {%- if section.settings.imagen != blank -%}{{ section.settings.imagen | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '300px', widths: '350, 700' }}{%- else -%}{% render 'dg-oo' %}{%- endif -%}
+        </div>
+        {%- if section.settings.pie != blank -%}<figcaption>{{ section.settings.pie }}</figcaption>{%- endif -%}
+      </figure>
+      {%- if section.settings.imagen_2 != blank -%}
+        <figure class="dg-polaroid dg-polaroid--2">
+          <div class="dg-polaroid__hueco">{{ section.settings.imagen_2 | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '300px', widths: '350, 700' }}</div>
+          {%- if section.settings.pie_2 != blank -%}<figcaption>{{ section.settings.pie_2 }}</figcaption>{%- endif -%}
+        </figure>
+      {%- endif -%}
+    </div>
     <div>
       {%- if section.settings.antetitulo != blank -%}<p class="dg-eyebrow">{{ section.settings.antetitulo }}</p>{%- endif -%}
       <h2 style="font-size:clamp(32px,4vw,52px);margin-top:10px">{{ section.settings.titulo }} <em>{{ section.settings.titulo_cursiva }}</em></h2>
@@ -23,6 +31,8 @@
   "settings": [
     { "type": "image_picker", "id": "imagen", "label": "Foto del dibujo" },
     { "type": "text", "id": "pie", "label": "Pie de la polaroid", "default": "El dibujo que nos hizo un seguidor" },
+    { "type": "image_picker", "id": "imagen_2", "label": "Foto del segundo dibujo (opcional)" },
+    { "type": "text", "id": "pie_2", "label": "Pie de la segunda polaroid", "default": "Y otro más" },
     { "type": "text", "id": "antetitulo", "label": "Antetítulo", "default": "Un regalo inesperado" },
     { "type": "text", "id": "titulo", "label": "Titular", "default": "Un seguidor" },
     { "type": "text", "id": "titulo_cursiva", "label": "Titular en cursiva", "default": "nos hizo un dibujo" },

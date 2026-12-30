@@ -20,34 +20,38 @@
     },
     "comentarios": {
       "type": "dg-comentarios",
-      "settings": {},
+      "settings": {
+        "antetitulo": "Lo que nos decís",
+        "titulo": "Vuestros",
+        "titulo_cursiva": "comentarios"
+      },
       "blocks": {
         "b1": {
           "type": "comentario",
           "settings": {
-            "texto": "Escribe aquí un comentario real de Instagram.",
-            "usuario": "@usuario"
+            "texto": "seguro q te sale genial",
+            "usuario": "@23._paauulaaaa"
           }
         },
         "b2": {
           "type": "comentario",
           "settings": {
-            "texto": "Escribe aquí un comentario real de Instagram.",
-            "usuario": "@usuario"
+            "texto": "Sos la más linda y nunca te das por vencida 💕",
+            "usuario": "@stefa.nny443"
           }
         },
         "b3": {
           "type": "comentario",
           "settings": {
-            "texto": "Escribe aquí un comentario real de Instagram.",
-            "usuario": "@usuario"
+            "texto": "La tercera es la vencida",
+            "usuario": "@orianaperez7360"
           }
         },
         "b4": {
           "type": "comentario",
           "settings": {
-            "texto": "Escribe aquí un comentario real de Instagram.",
-            "usuario": "@usuario"
+            "texto": "Sii si podemos el próximo seguro q es no te rindas 🙌",
+            "usuario": "@garciadan8862"
           }
         }
       },
@@ -60,7 +64,16 @@
     },
     "dibujo": {
       "type": "dg-dibujo",
-      "settings": {}
+      "settings": {
+        "imagen": "shopify://shop_images/mm-dibujo-seguidor-1.jpg",
+        "pie": "El de un seguidor",
+        "imagen_2": "shopify://shop_images/mm-dibujo-seguidor-2.jpg",
+        "pie_2": "For a new mood",
+        "titulo": "Nos hicisteis",
+        "titulo_cursiva": "dibujos",
+        "antetitulo": "Regalos inesperados",
+        "texto": "Dos seguidores nos regalaron estos dibujos. Cosas así son las que hacen que esto valga la pena. Gracias por estar desde el principio."
+      }
     },
     "valores": {
       "type": "dg-valores",
@@ -117,12 +130,55 @@
     "cta": {
       "type": "dg-cta",
       "settings": {}
+    },
+    "lata": {
+      "type": "dg-lata",
+      "settings": {
+        "imagen": "shopify://shop_images/mm-lata-canal.jpg"
+      },
+      "blocks": {
+        "m1": {
+          "type": "mensaje",
+          "settings": {
+            "texto": "De mood matcha",
+            "reacciones": "❤️ 10"
+          }
+        },
+        "m2": {
+          "type": "mensaje",
+          "settings": {
+            "texto": "Muy fuerte esto eh",
+            "reacciones": "❤️ 11"
+          }
+        },
+        "m3": {
+          "type": "mensaje",
+          "settings": {
+            "texto": "Antes que nadiee 📦",
+            "reacciones": "❤️ 12, 💗 6, 😮 2"
+          }
+        },
+        "m4": {
+          "type": "mensaje",
+          "settings": {
+            "texto": "Que os parece??",
+            "reacciones": "❤️ 9, 🥰 3, 😍 2"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
     }
   },
   "order": [
     "cabeza",
     "sara",
     "reto",
+    "lata",
     "comentarios",
     "dibujo",
     "valores",
