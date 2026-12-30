@@ -75,6 +75,8 @@
 </div>
 
 <style>
+  /* En la página de fuera solo se ve la cuenta atrás: oculta cualquier otra sección (p. ej. el «Opening soon» de Tinker) */
+  #MainContent > .shopify-section:not(.mm-lz-seccion), #MainContent > .section-password, .password-main-content > .shopify-section:not(.mm-lz-seccion) { display: none !important; }
   .mm-lz {
     --ink: #1b2a1f; --muted: #6a756b; --deep: #1e3322; --green: #2f6b2a; --line: #e4e9df;
     --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif; --ease: cubic-bezier(.2,.8,.2,1);
