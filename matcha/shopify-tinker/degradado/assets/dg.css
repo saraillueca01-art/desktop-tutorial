@@ -309,3 +309,5 @@
 /* 4 moods (Focus, Relax, Sport, Social): 4 en fila en ordenador y 2 × 2 en móvil */
 .dg-orbes:has(> .dg-orbe:nth-child(4):last-child){grid-template-columns:repeat(4,1fr);max-width:860px;margin-inline:auto;gap:28px}
 @media (max-width:900px){.dg-orbes:has(> .dg-orbe:nth-child(4):last-child){grid-template-columns:repeat(2,1fr);max-width:420px;gap:18px;row-gap:22px}}
+/* Los botones que son enlaces mantienen su color (la regla «.dg a» los dejaba en blanco sobre blanco) */
+.dg a.dg-btn--claro{color:var(--dg-hoja)}.dg a.dg-btn--verde{color:#fff}.dg a.dg-btn--borde{color:var(--dg-hoja)}
