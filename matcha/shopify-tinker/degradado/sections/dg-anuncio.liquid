@@ -1,0 +1,54 @@
+{%- comment -%}
+  Barra de anuncios de arriba con el texto en movimiento de lado a lado.
+  El texto se repite para que el movimiento no tenga cortes. Se para al pasar el ratón
+  y queda quieto para quien tiene activado «reducir movimiento».
+{%- endcomment -%}
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    <span class="dg-anuncio__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.enlace != blank -%}<a href="{{ block.settings.enlace }}">{{ block.settings.texto }}</a>{%- else -%}{{ block.settings.texto }}{%- endif -%}
+    </span>
+    <span class="dg-anuncio__sep" aria-hidden="true">✦</span>
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="dg-anuncio" style="--fondo:{{ section.settings.fondo }};--tinta:{{ section.settings.texto_color }};--dur:{{ section.settings.velocidad }}s" role="region" aria-label="Anuncios">
+  <div class="dg-anuncio__pista">
+    <div class="dg-anuncio__grupo">{{ items }}{{ items }}{{ items }}</div>
+    <div class="dg-anuncio__grupo" aria-hidden="true">{{ items }}{{ items }}{{ items }}</div>
+  </div>
+</div>
+
+<style>
+  .dg-anuncio { background: var(--fondo); color: var(--tinta); overflow: hidden; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .dg-anuncio__pista { display: flex; width: max-content; animation: dg-anuncio var(--dur) linear infinite; }
+  @media (hover: hover) { .dg-anuncio:hover .dg-anuncio__pista { animation-play-state: paused; } }
+  .dg-anuncio:focus-within .dg-anuncio__pista { animation-play-state: paused; }
+  .dg-anuncio__grupo { display: flex; align-items: center; flex: none; }
+  .dg-anuncio__item, .dg-anuncio__sep { padding: 11px 22px; white-space: nowrap; }
+  .dg-anuncio__sep { padding-inline: 0; opacity: .6; font-size: 10px; }
+  .dg-anuncio a { color: inherit; text-decoration: none; }
+  .dg-anuncio a:hover { text-decoration: underline; }
+  @keyframes dg-anuncio { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .dg-anuncio__pista { animation: none; } }
+</style>
+
+{% schema %}
+{
+  "name": "DG · Barra en movimiento",
+  "tag": "div",
+  "class": "dg-anuncio-seccion",
+  "settings": [
+    { "type": "color", "id": "fondo", "label": "Fondo", "default": "#006B0B" },
+    { "type": "color", "id": "texto_color", "label": "Texto", "default": "#ffffff" },
+    { "type": "range", "id": "velocidad", "label": "Segundos por vuelta", "info": "Más segundos, más lento.", "min": 10, "max": 80, "step": 2, "default": 36 }
+  ],
+  "blocks": [
+    { "type": "anuncio", "name": "Anuncio", "limit": 6,
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Texto", "default": "Envíos 24/48h" },
+        { "type": "url", "id": "enlace", "label": "Enlace (opcional)" }
+      ] }
+  ],
+  "presets": [{ "name": "DG · Barra en movimiento", "category": "Mood Matcha Degradado" }]
+}
+{% endschema %}
