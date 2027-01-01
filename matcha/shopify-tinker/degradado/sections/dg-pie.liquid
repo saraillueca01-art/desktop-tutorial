@@ -32,7 +32,18 @@
     <div class="dg-wrap">
       <div class="dg-pie__logo">M{%- render 'dg-oo', class: 'dg-oo' -%}DMATCHA</div>
       {%- if section.settings.texto != blank -%}<p>{{ section.settings.texto }}</p>{%- endif -%}
-      {%- if section.settings.firma != blank -%}<p class="dg-eyebrow">{{ section.settings.firma }}</p>{%- endif -%}
+      {%- if section.settings.firma != blank -%}
+        <p class="dg-eyebrow">{%- if section.settings.firma_enlace != blank -%}<a class="dg-pie__firma" href="{{ section.settings.firma_enlace }}" target="_blank" rel="noopener">{{ section.settings.firma }}</a>{%- else -%}{{ section.settings.firma }}{%- endif -%}</p>
+      {%- endif -%}
+      {%- if section.settings.politicas -%}
+        <nav class="dg-pie__legal" aria-label="Políticas">
+          {%- if shop.shipping_policy != blank -%}<a href="{{ shop.shipping_policy.url }}">Política de envío</a>{%- endif -%}
+          {%- if shop.refund_policy != blank -%}<a href="{{ shop.refund_policy.url }}">Política de devolución</a>{%- endif -%}
+          {%- if shop.privacy_policy != blank -%}<a href="{{ shop.privacy_policy.url }}">Política de privacidad</a>{%- endif -%}
+          {%- if shop.terms_of_service != blank -%}<a href="{{ shop.terms_of_service.url }}">Términos del servicio</a>{%- endif -%}
+          <a href="/policies/legal-notice">Aviso legal</a>
+        </nav>
+      {%- endif -%}
       <div class="dg-pie__pequeno">
         {%- if section.settings.garantias != blank -%}{%- assign gs = section.settings.garantias | split: ',' -%}{%- for g in gs -%}<span>{{ g | strip }}</span>{%- endfor -%}{%- endif -%}
         {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
@@ -60,7 +71,9 @@
     { "type": "text", "id": "news_gracias", "label": "Mensaje al apuntarse", "default": "¡Ya estás dentro! Te escribiremos pronto." },
     { "type": "text", "id": "texto", "label": "Frase bajo el logo", "default": "Matcha Uji de primera cosecha y grado ceremonial. Una marca española." },
     { "type": "text", "id": "firma", "label": "Firma", "default": "BY BENISSALUD" },
-    { "type": "text", "id": "garantias", "label": "Datos pequeños", "info": "Separados por comas.", "default": "Envío en 24–72 h, Pago seguro, 14 días para devolverlo" },
+    { "type": "text", "id": "firma_enlace", "label": "Enlace de la firma", "default": "https://www.benissalud.com", "info": "Vacío: la firma sale sin enlace." },
+    { "type": "checkbox", "id": "politicas", "label": "Enlaces a las políticas (envío, devolución, privacidad, términos y aviso legal)", "default": true },
+    { "type": "text", "id": "garantias", "label": "Datos pequeños", "info": "Separados por comas.", "default": "Envío en 24–72 h, Pago seguro" },
     { "type": "text", "id": "instagram", "label": "Instagram (enlace)", "default": "https://www.instagram.com/bymoodmatcha/" },
     { "type": "text", "id": "tiktok", "label": "TikTok (enlace)", "default": "https://www.tiktok.com/@bymoodmatcha" },
     { "type": "link_list", "id": "menu", "label": "Menú de enlaces (opcional)" }
