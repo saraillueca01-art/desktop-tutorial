@@ -1,0 +1,43 @@
+{% render 'dg-recursos' %}
+{%- comment -%} Tira de fotos: en el móvil se desliza de lado; en el ordenador van todas en fila. {%- endcomment -%}
+<section class="dg dg-fotos dg-sin-arriba">
+  <div class="dg-wrap">
+    {%- if section.settings.titulo != blank -%}
+      <div class="dg-cab" style="margin-bottom:28px"><h2>{{ section.settings.titulo }} <em>{{ section.settings.titulo_cursiva }}</em></h2></div>
+    {%- endif -%}
+  </div>
+  <div class="dg-fotos__tira">
+    {%- for block in section.blocks -%}
+      <figure class="dg-fotos__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.imagen != blank -%}
+          {{ block.settings.imagen | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 20vw, 70vw', widths: '450, 900', alt: block.settings.alt }}
+        {%- elsif block.settings.archivo != blank -%}
+          <img src="{{ block.settings.archivo }}" alt="{{ block.settings.alt }}" loading="lazy">
+        {%- endif -%}
+        {%- if block.settings.pie != blank -%}<figcaption>{{ block.settings.pie }}</figcaption>{%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DG · Tira de fotos",
+  "tag": "div",
+  "class": "dg-section",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Un poco de" },
+    { "type": "text", "id": "titulo_cursiva", "label": "Titular en cursiva", "default": "nuestro día a día" }
+  ],
+  "blocks": [
+    { "type": "foto", "name": "Foto", "limit": 10,
+      "settings": [
+        { "type": "image_picker", "id": "imagen", "label": "Foto" },
+        { "type": "text", "id": "archivo", "label": "O enlace a la foto" },
+        { "type": "text", "id": "alt", "label": "Descripción (accesibilidad)" },
+        { "type": "text", "id": "pie", "label": "Pie de foto (opcional)" }
+      ] }
+  ],
+  "presets": [{ "name": "DG · Tira de fotos", "category": "Mood Matcha Degradado" }]
+}
+{% endschema %}

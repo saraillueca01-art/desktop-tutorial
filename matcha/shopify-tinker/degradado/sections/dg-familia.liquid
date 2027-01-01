@@ -1,0 +1,57 @@
+{% render 'dg-recursos' %}
+{%- comment -%}
+  Vídeo de la reacción de la familia. Empieza en silencio y en bucle; con el botón se activa el sonido.
+  El vídeo se sube a Contenido → Archivos y se elige en el editor.
+{%- endcomment -%}
+<section class="dg dg-familia dg-sin-arriba">
+  <div class="dg-wrap">
+    <figure class="dg-familia__video">
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '720x' }}
+      {%- elsif section.settings.video_url != blank -%}
+        <video src="{{ section.settings.video_url }}" autoplay loop muted playsinline preload="metadata"></video>
+      {%- else -%}
+        <div class="dg-lata__vacio">{% render 'dg-oo' %}</div>
+      {%- endif -%}
+      <button type="button" class="dg-familia__sonido" aria-pressed="false" data-off="{{ section.settings.boton_sonido }}" data-on="{{ section.settings.boton_silencio }}">🔊 {{ section.settings.boton_sonido }}</button>
+    </figure>
+    <div class="dg-familia__txt">
+      {%- if section.settings.antetitulo != blank -%}<p class="dg-eyebrow">{{ section.settings.antetitulo }}</p>{%- endif -%}
+      <h2 style="font-size:clamp(32px,4vw,52px);margin-top:10px">{{ section.settings.titulo }} <em>{{ section.settings.titulo_cursiva }}</em></h2>
+      {%- if section.settings.texto != blank -%}<p class="dg-lata__lead">{{ section.settings.texto }}</p>{%- endif -%}
+      {%- if section.settings.cita != blank -%}<blockquote class="dg-familia__cita">«{{ section.settings.cita }}»{%- if section.settings.cita_autor != blank -%}<cite>{{ section.settings.cita_autor }}</cite>{%- endif -%}</blockquote>{%- endif -%}
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll('.dg-familia__sonido').forEach(function (b) {
+    if (b.dataset.listo) return; b.dataset.listo = 1;
+    b.addEventListener('click', function () {
+      var v = b.parentNode.querySelector('video'); if (!v) return;
+      v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
+      b.setAttribute('aria-pressed', String(!v.muted));
+      b.textContent = (v.muted ? '🔊 ' + b.dataset.off : '🔇 ' + b.dataset.on);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "DG · Vídeo familia",
+  "tag": "div",
+  "class": "dg-section",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Vídeo" },
+    { "type": "text", "id": "video_url", "label": "O enlace directo a un .mp4", "info": "Solo si no eliges un vídeo arriba." },
+    { "type": "text", "id": "antetitulo", "label": "Antetítulo", "default": "Los primeros en verla" },
+    { "type": "text", "id": "titulo", "label": "Titular", "default": "Se la enseñé" },
+    { "type": "text", "id": "titulo_cursiva", "label": "Titular en cursiva", "default": "a mis padres" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Antes que a nadie, la lata fue a casa. Esta fue su reacción al verla por primera vez." },
+    { "type": "text", "id": "cita", "label": "Frase destacada", "default": "¡Qué chulo!" },
+    { "type": "text", "id": "cita_autor", "label": "Quién la dice", "default": "Mi madre" },
+    { "type": "text", "id": "boton_sonido", "label": "Botón: activar sonido", "default": "Con sonido" },
+    { "type": "text", "id": "boton_silencio", "label": "Botón: quitar sonido", "default": "Sin sonido" }
+  ],
+  "presets": [{ "name": "DG · Vídeo familia", "category": "Mood Matcha Degradado" }]
+}
+{% endschema %}
