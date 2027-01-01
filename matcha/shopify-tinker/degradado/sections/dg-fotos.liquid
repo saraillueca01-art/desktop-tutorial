@@ -3,12 +3,12 @@
 <section class="dg dg-fotos dg-sin-arriba">
   <div class="dg-wrap">
     {%- if section.settings.titulo != blank -%}
-      <div class="dg-cab" style="margin-bottom:28px"><h2>{{ section.settings.titulo }} <em>{{ section.settings.titulo_cursiva }}</em></h2></div>
+      <div class="dg-cab" style="margin-bottom:28px">{%- if section.settings.antetitulo != blank -%}<p class="dg-eyebrow">{{ section.settings.antetitulo }}</p>{%- endif -%}<h2>{{ section.settings.titulo }} <em>{{ section.settings.titulo_cursiva }}</em></h2></div>
     {%- endif -%}
   </div>
   <div class="dg-fotos__tira">
     {%- for block in section.blocks -%}
-      <figure class="dg-fotos__item" {{ block.shopify_attributes }}>
+      <figure class="dg-fotos__item{% if block.settings.ancha %} dg-fotos__item--ancha{% endif %}" {{ block.shopify_attributes }}>
         {%- if block.settings.imagen != blank -%}
           {{ block.settings.imagen | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 20vw, 70vw', widths: '450, 900', alt: block.settings.alt }}
         {%- elsif block.settings.archivo != blank -%}
@@ -26,6 +26,7 @@
   "tag": "div",
   "class": "dg-section",
   "settings": [
+    { "type": "text", "id": "antetitulo", "label": "Antetítulo" },
     { "type": "text", "id": "titulo", "label": "Titular", "default": "Un poco de" },
     { "type": "text", "id": "titulo_cursiva", "label": "Titular en cursiva", "default": "nuestro día a día" }
   ],
@@ -35,7 +36,8 @@
         { "type": "image_picker", "id": "imagen", "label": "Foto" },
         { "type": "text", "id": "archivo", "label": "O enlace a la foto" },
         { "type": "text", "id": "alt", "label": "Descripción (accesibilidad)" },
-        { "type": "text", "id": "pie", "label": "Pie de foto (opcional)" }
+        { "type": "text", "id": "pie", "label": "Pie de foto (opcional)" },
+        { "type": "checkbox", "id": "ancha", "label": "Foto horizontal (ocupa el doble)", "default": false }
       ] }
   ],
   "presets": [{ "name": "DG · Tira de fotos", "category": "Mood Matcha Degradado" }]
